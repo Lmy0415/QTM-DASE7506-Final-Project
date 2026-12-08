@@ -17,7 +17,7 @@ The main comparison crosses three initial representations with two access settin
 | Cached model summary | S0 | S+ |
 | Handles, schemas and examples | — | H |
 
-We constructed 60 independent task families covering aviation, baseball and food composition. They require a single-table filter, a cross-table join or reconciliation of exceptions. The three sizes (2K, 12K and 36K proxy tokens) preserve the question, necessary records and answer. The main Flash comparison has 1,260 trajectories. Question-timing and mechanism comparisons add 450 Flash trajectories. A matched 30-family comparison adds 450 Pro trajectories. These original experiments yielded 2,160 formal trajectories on 180 nested snapshots and 270 shared summaries. We subsequently specified and ran 360 additional matched trajectories on the same 30 diagnostic families (120 capability comparisons, 150 preview-budget runs and 90 aggregation ablations). In total we recorded 2,520 trajectories. The primary endpoint is semantic exact match. Strict exact match additionally requires the answer object to stand alone. Standalone end-to-end token cost charges each summary arm its full preparation cost.
+We constructed 60 distinct task families covering aviation, baseball and food composition. They require a single-table filter, a cross-table join or reconciliation of exceptions. The three sizes (2K, 12K and 36K proxy tokens) preserve the question, necessary records and answer. The main Flash comparison has 1,260 trajectories. Question-timing and mechanism comparisons add 450 Flash trajectories. A matched 30-family comparison adds 450 Pro trajectories. These original experiments yielded 2,160 formal trajectories on 180 nested snapshots and 270 shared summaries. We subsequently specified and ran 360 additional matched trajectories on the same 30 diagnostic families (120 capability comparisons, 150 preview-budget runs and 90 aggregation ablations). In total we recorded 2,520 trajectories. The primary endpoint is semantic exact match. Strict exact match additionally requires the answer object to stand alone. Standalone end-to-end token cost charges each summary arm its full preparation cost.
 
 ## Findings
 
@@ -26,6 +26,19 @@ At 36K on Flash, enabling the query tools raised raw-input accuracy from 40/60 t
 At 12K on the matched 30-family sample, giving the summarizer the downstream question increased S0 successes from 1 to 21. With store access, S+ successes changed from 29 to 26. Both the access setting and the timing of the question matter when interpreting these comparisons.
 
 In the follow-up at 2K, adding schema inspection and pagination to arithmetic raised semantic success from 8/30 to 29/30. Adding filtering then reduced mean end-to-end tokens from 11,040 to 7,412, with 29/30 correct in both conditions. Strict success counts were 5, 14, 25 and 24 out of 30 along the four-step capability ladder. At 36K, metadata alone and previews capped at 300, 600, 1,200 and 2,400 proxy tokens gave 29, 27, 30, 28 and 29 successes out of 30. These results describe the tested ordering and preview rule. [Paired contrasts](results/extension/contrasts.csv)
+
+### Matched follow-up results
+
+The four cumulative 2K settings had identical initial previews.
+
+| Cumulative capabilities | Semantic | Strict | Mean E2E tokens |
+|---|---:|---:|---:|
+| Calculator | 8/30 | 5/30 | 3,397 |
+| + Schema and pagination | 29/30 | 14/30 | 11,040 |
+| + Filter, project and sort | 29/30 | 25/30 | 7,412 |
+| + Aggregation | 29/30 | 24/30 | 7,745 |
+
+ The PDF appendix shows actual previews, the evidence-certificate rules, all follow-up results and seven static-policy baselines. In a post-hoc comparison of three repeated controls, the same 36K T+ settings scored 30/30 in the original study and 28/30 later. The two 36K R+ runs both scored 29/30 but switched outcomes on two families. These are single repeats. [Capability table source](paper/generated/capability.tex) · [Matched scores and switches](results/consistency/controls.csv) · [Subgroup counts](results/consistency/subgroups.csv)
 
 ## Offline policy and diagnostics
 
@@ -46,9 +59,9 @@ python reproduce.py full --output reproduced/full
 python reproduction/extension/verify.py
 ```
 
-**Full is the complete credential-free scientific replay, including the follow-up.** Quick checks the original core study: it renders the 270 cached summaries, grades 2,160 terminal answers, reconciles provider tokens, and reproduces the original paired statistics and both tables. Full also verifies independent SQL and Python answers for all 180 snapshots, refits the fixed policy for comparison with 7,560 saved decisions, reproduces the evidence diagnostics, and runs the engineering checks. It reconstructs all 360 follow-up scores, 12 condition summaries and 24 paired contrasts. The five regenerated figures cover the main comparison, question timing, dependency and model comparisons, policy selection, and preview-budget response. Each replay writes a machine-readable `receipt.json` and exits nonzero on failure. The third command independently checks follow-up reference paths and preview nesting at 2K and 36K. [Quick receipt](reproduction/receipts/quick.json) · [Full receipt](reproduction/receipts/full.json)
+**Full is the complete credential-free scientific replay, including the follow-up.** Quick checks the original core study: it renders the 270 cached summaries, grades 2,160 terminal answers, reconciles provider tokens, and reproduces the original paired statistics and the two original tables. Full also verifies independent SQL and Python answers for all 180 snapshots, refits the fixed policy for comparison with 7,560 saved decisions, reproduces the evidence diagnostics, and runs the engineering checks. It reconstructs all 360 follow-up scores, 12 condition summaries and 24 paired contrasts. Full also verifies the generated appendix and main-text capability table against the archived evidence. To check those materials separately, run `python reproduction/appendix.py --output reproduced/appendix`. The five regenerated figures cover the main comparison, question timing, dependency and model comparisons, policy selection, and preview-budget response. Each replay writes a machine-readable `receipt.json` and exits nonzero on failure. The third command independently checks follow-up reference paths and preview nesting at 2K and 36K. [Quick receipt](reproduction/receipts/quick.json) · [Full receipt](reproduction/receipts/full.json)
 
-On one clean Apple Silicon checkout with CPython 3.11.2, Quick took 1.52 seconds and Full took 15.51 seconds. The reported peak process memory was 108 MiB and 216 MiB respectively. The installed environment occupied 391 MiB and the Git checkout 14.9 MiB. Temporary replay files require additional space. [Measured resources](reproduction/receipts/macos.json)
+On one clean Apple Silicon checkout with CPython 3.11.2, Quick took 1.52 seconds and Full took 15.51 seconds. The reported peak process memory was 108 MiB and 216 MiB respectively. The installed environment occupied 391 MiB and the Git checkout 14.9 MiB. On a first run, font-cache creation, the host and numerical-library fitting can extend replay to one or two minutes or longer. Temporary replay files require additional space. [Measured resources](reproduction/receipts/macos.json)
 
 We provide the [Ubuntu workflow definition](reproduction/ci/ubuntu-offline.yml). Its Quick, Full and feasibility steps each produce a machine-readable receipt. Published macOS measurements above describe the measured host.
 

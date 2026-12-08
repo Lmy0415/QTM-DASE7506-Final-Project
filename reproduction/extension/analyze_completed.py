@@ -123,9 +123,11 @@ def render(cells, path):
     ax[0].plot(x,[s['strict']/s['n'] for s in b],'--s',label='Strict',color='#a45a30')
     ax[0].set_ylim(-.02,1.04);ax[0].yaxis.set_major_formatter(PercentFormatter(1));ax[0].set_ylabel('Accuracy');ax[0].legend(fontsize=8)
     ax[1].plot(x,[s['mean_e2e_tokens']/1000 for s in b],'-D',color='#176075');ax[1].set_ylabel('Mean end-to-end tokens (thousands)')
+    ax[1].set_yticks([6, 8, 10, 12, 14])
+    ax[1].set_ylim(5.7, 14.3)
     for a in ax:
         a.set_xticks(x,['Meta','300','600','1,200','2,400']);a.set_xlabel('Initial preview budget (proxy tokens)');a.grid(axis='y',alpha=.2)
-    fig.savefig(path);plt.close(fig)
+    fig.savefig(path, metadata={'CreationDate': None, 'ModDate': None});plt.close(fig)
 
 
 def main():

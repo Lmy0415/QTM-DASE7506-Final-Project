@@ -1,0 +1,23 @@
+\noindent\textbf{B01-36K.} In this snapshot, use airport\_id equal to 20482 to filter runways. Keep rows with width\_ft between 150 and 150 inclusive. What is the number of surviving rows?
+
+\smallskip\noindent\textbf{T+}: 1184 proxy tokens, 26 visible rows.
+\begin{verbatim}
+{"handle_id":"h_3b856eb282e3","table":"runways","schema":{"runway_id":"INTEGER", ...
+{"runway_id":263820,"airport_id":42807,"width_ft":72,"length_ft":1968, ...
+... intermediate rows omitted ...
+{"runway_id":312447,"airport_id":312446,"width_ft":98,"length_ft":1493, ...
+\end{verbatim}
+\smallskip\noindent\textbf{H}: 159 proxy tokens, 2 visible rows.
+\begin{verbatim}
+{"handle_id":"h_3b856eb282e3","table":"runways","schema":{"runway_id":"INTEGER", ...
+"samples":[{"runway_id":336498,"airport_id":3640,"width_ft":75,"length_ft":4000, ...
+\end{verbatim}
+\smallskip\noindent\textbf{H-Opaque}: 23 proxy tokens, 0 visible rows.
+\begin{verbatim}
+{"handle_id":"h_3b856eb282e3","row_count":861}
+\end{verbatim}
+\smallskip\noindent\textbf{Meta}: 81 proxy tokens, 0 visible rows.
+\begin{verbatim}
+{"handle_id":"h_3b856eb282e3","table":"runways","schema":{"runway_id":"INTEGER", ...
+[rows omitted]
+\end{verbatim}

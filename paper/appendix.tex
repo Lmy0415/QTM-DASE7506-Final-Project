@@ -1,0 +1,75 @@
+\clearpage
+\onecolumn
+\appendices
+\makeatletter
+\newenvironment{appendixtable}{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering}{\end{minipage}\par\medskip}
+\makeatother
+
+\section{What the agent initially sees}\label{app:example}
+We chose the first task in lexicographic ID order among the 30 diagnostic families at 36K. The question and the 861-row runway snapshot are identical across these views. Below, ellipses indicate material omitted for display. Visible-row counts refer to the complete initial response, before any agent query. The literal marker \texttt{[rows omitted]} belongs to the renderer.
+
+\input{generated/example.tex}
+
+T+ distributes its budget across handles and retains alternating head and tail rows. H supplies the schema and takes up to two rows per handle in ascending content-hash order. H-Opaque provides only the handle identifier and row count. The follow-up Meta view (B0) includes the table name, field types, count and omission marker. All four can calculate, inspect schema, page, filter/project/sort and aggregate. H and H-Opaque were evaluated in the original study. B0 and the matching 1,200-token preview (B3) were evaluated together later. The renderers are in \path{src/qtm_v2/feedback.py}, \path{src/qtm/feedback.py} and \path{reproduction/extension/interface.py}.
+
+\section{What the read certificate measures}\label{app:certificate}
+The benchmark identifies records associated with its intended evidence requirements. The offline audit in \path{src/formal/evidence.py} accumulates support for those annotations. A task earns the sufficient-read certificate when all of its protected row hashes have been covered.
+\begin{appendixtable}
+\caption{Rules applied to recorded tool events.}\label{tab:cert}
+\begin{tabular}{@{}p{.20\linewidth}p{.74\linewidth}@{}}\toprule
+Event or record & Requirement for coverage \\ \midrule
+Read or query & A successful page, query or aggregate must return a nonempty row list and match at least one snapshot row. Descriptions and arithmetic calls earn no row coverage. \\
+Row reconstruction & Reapply the recorded filters, stable sort and offset to the frozen order. Pair the returned projections with those rows. The full-row hash must be protected, every projected value must match, and the projection must include the required fields below. \\
+Primary fact & Require the target value except for COUNT, and the primary key for exception tasks. If the matched fact set differs from the protected fact set, also require the foreign key and interval field. \\
+Relationship & Require the foreign key on a dimension row or the group key on a group row. \\
+Revision & Require the primary key, revision and status. An effective-day rule also requires the effective-day field. \\
+Exact aggregate & Only for a non-exception task on its primary table: the filtered hashes must equal the entire protected fact set; no grouping; the metric and target must match. COUNT additionally accepts an omitted target or a schema column. Dimension requirements still apply. \\ \bottomrule
+\end{tabular}
+\end{appendixtable}
+A certificate establishes recorded access under these rules. It cannot establish that the agent used the evidence correctly or that the annotations are a minimal or mathematically sufficient set. A missing certificate can reflect evidence in the initial view or an alternative derivation. Both terminal scores are computed separately.
+
+\section{Post-hoc cross-stage consistency}\label{app:consistency}
+We matched the original Flash controls to three subsequent controls by family and load. All 30 diagnostic families appear exactly once per comparison. Each pair has the same question, snapshot hash and initial-feedback hash. The public verifier reconstructs the initial message, checks tool schemas and rescores both archived terminal responses. We separately compared the original request records: all 90 first request bodies matched, including instructions, user messages and advertised tools. Both stages requested \texttt{deepseek-flash}, temperature 1, thinking disabled and a 512-token output limit. Both allowed six requests, five tool rounds, two calls per round and ten in total. Successful responses in these comparisons returned the same model alias and system fingerprint across stages. The records establish neither a fixed backend revision nor a common sampling seed. Later queries and responses could diverge after the first turn.
+\begin{appendixtable}
+\caption{Matched controls. A gain is a follow-up success after an original failure. A loss is the reverse. Agreement counts both pairs of successes and pairs of failures.}\label{tab:controls}
+\begin{tabular}{@{}lll lrrrrrr@{}}\toprule
+Load & Original & Follow-up & Score & $n$ & Old & New & Gains & Losses & Agree \\ \midrule
+\input{generated/controls.tex}
+\end{tabular}
+\end{appendixtable}
+Only one repeat of each control is available. The 6.7-point fall for T+ at 36K numerically exceeds the original five-point accuracy margin. It does not estimate the fresh-generation variance of the H-minus-T+ difference. Sampling, backend changes unobserved by us and other temporal factors are possible explanations. We retain the original test and its paired family interval, conditional on the recorded rollouts.
+\begin{appendixtable}
+\caption{Post-hoc split of the original Flash comparison at 36K. The five net semantic losses fall in the diagnostic subset. These counts do not establish subgroup effect heterogeneity.}\label{tab:subgroup}
+\begin{tabular}{@{}llrrr@{}}\toprule
+Families & Interface & $n$ & Semantic & Strict \\ \midrule
+\input{generated/subgroups.tex}
+\end{tabular}
+\end{appendixtable}
+
+\section{Follow-up conditions and paired contrasts}\label{app:followup}
+A0--A3 are the four cumulative capability settings in Table~\ref{tab:ladder}. B0 is metadata only; B1--B4 use budgets of 300, 600, 1,200 and 2,400 proxy tokens. The last block removes aggregation from raw or preview feedback. It shares the concurrent B3 control. All conditions use the same 30 families. Each token entry is a mean across complete trajectories.
+\begin{appendixtable}
+\caption{All 12 follow-up conditions. Requests and dispatched tool calls are means per trajectory.}\label{tab:extcells}
+\begin{tabular}{@{}llrrrrrr@{}}\toprule
+Block & Setting & $n$ & Semantic & Strict & Mean E2E tokens & Requests & Calls \\ \midrule
+\input{generated/cells.tex}
+\end{tabular}
+\end{appendixtable}
+\newcommand{\contrasttable}[3]{\begin{appendixtable}\caption{#1}\label{#2}
+\small\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrccrr@{}}\toprule
+First / second & $n$ & Correct & Gains & Losses & Diff. (pp) [95\% CI] & Token ratio [95\% CI] & Exact $p$ & Holm $p$ \\ \midrule
+\input{generated/#3.tex}
+\end{tabular}\end{appendixtable}}
+\contrasttable{All paired semantic comparisons.}{tab:extsem}{semantic_correct}
+\contrasttable{All paired strict comparisons.}{tab:extstrict}{strict_correct}
+Correct counts follow the listed arm order. Gains and losses compare the first arm with the second. Intervals use the frozen stratified family bootstrap. Exact $p$ values are from paired McNemar tests, rounded for display. Holm adjustments are within the prespecified contrast families for each endpoint; a dash marks the descriptive end-to-end capability contrast. Full-precision results and failure classes are in \path{results/extension/cells.csv}, \path{results/extension/contrasts.csv} and \path{results/extension/error_counts.csv}.
+
+\section{Static policies on the original Flash study}\label{app:static}
+Each policy always selects the same interface on the 180 family-by-load instances. Standalone token cost charges each summary arm its full preparation cost. Utility below uses the original illustrative penalty of 0.02 per thousand tokens. The full seven-penalty grid and paired intervals are in \path{analysis/csop/summary.csv} and \path{analysis/csop/utility_intervals.csv}.
+\begin{appendixtable}
+\caption{Empirical results for the seven static choices.}\label{tab:static}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Always choose & $n$ & Semantic & Strict & Mean E2E tokens & Mean utility \\ \midrule
+\input{generated/static.tex}
+\end{tabular}
+\end{appendixtable}
