@@ -1,0 +1,2 @@
+# Frozen numerical environment for the offline verifier (CPython 3.12).
+numpy==1.26.4

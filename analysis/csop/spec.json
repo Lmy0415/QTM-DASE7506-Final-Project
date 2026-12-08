@@ -1,0 +1,52 @@
+{
+  "candidates": [
+    "H",
+    "R0",
+    "T+"
+  ],
+  "tie": "alphabetical first",
+  "features": [
+    "log1p(length of frozen raw representation in local proxy tokens)",
+    "number of handles",
+    "total rows",
+    "largest handle rows",
+    "unweighted mean schema width across handles",
+    "unweighted mean across all handle-columns of 1 minus distinct values divided by number of rows; empty column=0"
+  ],
+  "sources": [
+    "public snapshot only"
+  ],
+  "fold": "leave one frozen distinct target family out; each includes all three loads",
+  "sensitivity": "leave one domain out; strict outcomes on same actions",
+  "standardization": "training population mean and variance, constant scale 1",
+  "success": "sklearn logistic regression lbfgs C=1 max_iter=1000, Laplace (s+1)/(n+2) for one class",
+  "cost": "ridge alpha 1; target tokens /1000; clip predictions at zero",
+  "fallback": "nonfinite or failed fit uses training arm mean of affected target",
+  "lambdas": [
+    0,
+    0.005,
+    0.01,
+    0.02,
+    0.04,
+    0.08,
+    0.16
+  ],
+  "illustrative_lambda": 0.02,
+  "utility": "semantic success minus lambda times thousands of standalone E2E tokens",
+  "controls": "all seven static arms; training utility maximizer globally and by nominal tier; unattainable oracle over three candidates",
+  "bootstrap": "10,000 stratified family draws, seed 75062026, conditional on OOF actions",
+  "seed": 75062026,
+  "versions": {
+    "python": "3.12.2",
+    "sklearn": "1.6.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "hashes": {
+    "analysis/packet_3/m1/features.py": "43aad6fe24ebfa7ad255e6f01f19debc9ab3b198694d766482b94f0bae4fa1fe",
+    "formal_lock.json": "712a9912c2ec0827cb97a6cdc4bd9542ee8209b5ec18b2bef5121f382d52d0ee",
+    "reports/packet_3/frozen_before.sha256": "ce85f79e4a9170c2a43a475355d0920d617cfd03df2e2c0596594f65916ef784",
+    "results/packet_1/results.jsonl": "b5b352c701e0748e78a25e8efa1dd117258307866e96c9fa67501a2e55385655",
+    "archive/formal/snapshots.tar.gz": "68823abc23e79c60437b1176ada543205361f83d873eed08093d0985d24bba32"
+  }
+}

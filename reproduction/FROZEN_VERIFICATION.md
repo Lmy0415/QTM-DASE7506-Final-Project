@@ -1,0 +1,11 @@
+# Frozen-source verification
+
+On 8 December 2026 we verified the tagged research release `qtm-final-3.2` at commit `557538dd45c7f642252177e986e1e2463c793635`. The source working tree and an independent detached checkout agreed on all 569 SHA-256 entries. The inventory covers 513 scientific files and 56 diagnostic files, including the diagnostic inventory itself. It includes the 17 CSOP files for the specification, features, folds, predictions, choices and policy results. The combined inventory digest is `e4e8aee2eee5afbced3aee27fa6e9fe4293bbd3d59dce0affe4a25d049e37a7e`.
+
+The row-level verifier validated the bytes, unique identifiers and stages of all 2,160 trajectories and 270 summaries. Flash accounts for 1,710 trajectories across the four stages (1,260, 180, 180 and 90). Pro accounts for 450. The summaries comprise 180 late and 90 early. The row-level inventory digest is `a5bcab80d3d4dbfbf008836a3b344adf69308841bafb417cc223b897a644834e`.
+
+The policy tables contain 1,080 predictions, 7,560 recorded decisions across policies and controls, 27,720 selected-outcome rows, 154 summaries and 140 interval rows. The manuscript verifier checked 232 claim-evidence entries, including 33 displayed intervals. The original article, Overleaf ZIP and private supplement each matched the corresponding tagged Git object. The verifier also checked 80 archived files from the previous release and the historical local accounting receipt.
+
+Fresh offline replay in a detached checkout reconstructed all 2,430 stage records from saved responses. All 30 regenerated statistical files and figures, 58 formal artifact hashes, and nine evidence outputs matched. Numerical regression covered 42 Flash contrast rows and 93 combined contrast rows. All ten diagnostic replay steps passed, including reapplication of the 2,520 stored CSOP choices. All 71 engineering tests passed. The replay and integrity checks used local records, with zero experimental model calls and zero model fits.
+
+Full replay requires the original private journal. The private journal remains with the research archive. These checks establish the integrity of the source used to prepare the submission. A recipient can separately run the offline checks included with their distribution.

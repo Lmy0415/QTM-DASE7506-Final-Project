@@ -1,0 +1,194 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\fi
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{amsmath,amssymb,booktabs}
+\title{Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?}
+\author{\IEEEauthorblockN{Anonymous course-review copy}
+\IEEEauthorblockA{The University of Hong Kong}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An agent can receive a preview of a long tool result and query the original records later. We compare three initial representations with and without query access, plus an interface that starts with schemas, handles and examples. Across 60 integer-answer tasks, three observation sizes and two model configurations, we recorded 2,160 trajectories. Our primary score, semantic exact match, credits a correct integer in a valid terminal answer object. At the largest size, enabling retrieval, filtering and aggregation raised Flash accuracy by 30, 95 and 85 percentage points for raw rows, previews and summaries. At the middle size, giving the summarizer the question raised summary-only success from 1/30 to 21/30. With query access, success changed from 29/30 to 26/30. At the largest size, the handle interface used 22.5\% fewer end-to-end tokens than the queryable preview but solved 53/60 versus 58/60 tasks, failing the prespecified five-point accuracy noninferiority criterion. Most net losses occurred on exception tasks. Even a correct calculator result sometimes preceded an incorrect final answer. An exploratory selector saved tokens, but its utility depended on the cost penalty and on how consistently the comparison policy selected an interface across training folds.
+\end{abstract}
+\begin{IEEEkeywords}
+Context management, cost-sensitive learning, large language model agents, queryable tool memory, structured data retrieval
+\end{IEEEkeywords}
+
+\section{Introduction}
+A long tool result can enter an agent's context in several forms. LangChain Deep Agents can store an oversized result and return a truncated preview with a file path~\cite{deepagents}. Cursor describes saving lengthy shell and tool outputs as files that an agent can inspect selectively~\cite{cursor}. A path keeps the original data within reach. A preview also gives the agent evidence before it decides what to read. \emph{How do initial observation representations and bounded query access affect accuracy and token cost, and what trade-offs remain between representations when query access is held fixed?}
+
+We define a \emph{queryable tool-memory interface} over a fixed, read-only snapshot of one task's structured observations. An agent can inspect a schema, page through rows, filter, project and sort them, or request a predefined aggregate on one handle. Our experimental arms abstract documented engineering practices. An agent starts with raw rows (R0), a head/tail preview (T0) or a summary (S0). R+, T+ and S+ see the same initial bytes and can query the snapshot. A seventh arm (H) starts with handles, schema and sample rows. For example, a preview might show a runway length while omitting the revision that withdrew it. A later read can return the revision, which the executor must then apply.
+
+We make three contributions. First, a $3\times2$ representation-by-access factorial plus H supports a prespecified accuracy--efficiency comparison of H and T+. Second, we measure interactions with question timing and differences by dependency type. Post-hoc audits track which evidence was visible or retrieved and where the submitted answer diverged from it. Third, we evaluate an exploratory cost-sensitive policy on held-out families and examine how changes in a baseline's training sample affected its selections.
+
+\section{Related Work}
+Engineering accounts describe how agents retrieve information after its initial presentation. Manus retains a document path or web URL when omitting the corresponding content~\cite{manus}. Anthropic describes keeping lightweight references and using targeted queries to retrieve data as needed~\cite{ctxanthropic}. Our experiments use immutable snapshots and a common query interface. This lets us compare initial views without introducing changes to an external source or a commercial harness.
+
+In scientific workflows, Labate et al.\ pass pointers to entire tool outputs that subsequent tools resolve~\cite{pointers}. DTOC compares disabling earlier outputs with allowing their later recovery~\cite{dtoc}. ReadAgent combines episodic gists with access to original passages~\cite{readagent}. In software agents, observation masking can match summarization, and hybrid methods can reduce cost further~\cite{masking}. Satish et al.\ vary the target, timing and extent of compression and measure latency alongside tokens~\cite{cost}. We hold the question, required records and answer fixed as background records accumulate, and vary whether the summarizer knows the question.
+
+TableRAG retrieves schema and cells using expanded queries~\cite{tablerag}. Chain-of-Table guides models through operations on intermediate tables~\cite{chain}. Our query-enabled arms share the same operations. AdaCoM trains a context manager for a frozen agent~\cite{adacom}, and ACON refines compression instructions through failure analysis~\cite{acon}. Our selector chooses an initial interface using structural features available before the question arrives.
+
+\section{Experimental Design}
+\subsection{Tasks and nested observations}
+We built tasks from OurAirports facilities and runways (public domain), the Lahman baseball database compiled by Sean Lahman and the Society for American Baseball Research (CC BY-SA 3.0), and USDA Agricultural Research Service FoodData Central, SR Legacy (CC0). Each domain contributes 20 tasks, as does each dependency type. A filter task selects rows and computes a single-table statistic. A join task transfers keys across two or three handles. An exception task reconciles real fact rows with synthetic revisions, such as a later withdrawal of an eligible runway.
+
+For each target family (a region, franchise or food category), we fix the question, required records, relations and integer answer. Each larger snapshot adds background entities or partitions from the same tables. It preserves earlier rows as an ordered subsequence and retains their dimension and revision keys. Nominal 2K, 12K and 36K sizes use a local GPT-2 byte-pair proxy. Observed ranges were 2,003--2,119, 12,000--12,101 and 36,001--36,086. Independent SQL and Python oracles agree on all 180 snapshots. Reference tool paths solve each task with or without aggregation. The executor never receives gold answers, required-row annotations or reference paths.
+
+\begin{table}[t]
+\centering
+\caption{Experimental arms and allocation. All arms have an arithmetic tool. Each diagnostic study uses the same 30 families.}
+\label{tab:design}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Initial representation & Context only & Query access\\
+\midrule
+Full records & R0 & R+\\
+Schema and head/tail preview & T0 & T+\\
+Shared Flash summary & S0 & S+\\
+Schema, handles and examples & --- & H\\
+\midrule
+Study & Families & Trajectories\\
+\midrule
+Main factorial study plus H & 60 & 1,260\\
+Question-aware summaries (S0, S+) & 30 & 180\\
+Opaque handles and no aggregation & 30 & 180\\
+Verification reminder (S+) & 30 & 90\\
+Pro (R0, R+, T+, S+, H) & 30 & 450\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Representations and tool access}
+Table~\ref{tab:design} gives the study allocation. Raw feedback includes every row. The preview retains schema and alternates whole head and tail rows per handle, allocating the next row to the least-used handle with space remaining. Flash summaries are rendered from valid structured blocks. The initial feedback in each pair is byte-identical. H supplies handle identifiers, schema, types, row counts and up to two rows selected by content hash. All compact feedback fits within 1,200 proxy tokens, including metadata.
+
+Every arm has a calculator for explicit numbers. Query-enabled arms can request schema, read up to 20 ordered rows, filter and project up to 25 sorted rows, or apply a predefined aggregate with at most 25 groups. Each operation addresses a single handle. Joins require the agent to pass keys between calls. The store is read-only and restricts execution to these operations. It fits whole rows within 1,000 proxy tokens and signals truncation or pagination.
+
+Late binding models processing a tool result before a downstream subquestion is known. Early binding gives the question to the summarizer. In both cases the executor sees the question with the initial view. Each snapshot has one fixed question. Flash generated 180 late and 90 early shared summaries with a 1,000-token output limit. Pro reused the late Flash summaries and the same previews. H-Opaque retains only identifiers and counts. T+, H and H-Opaque thus change row selection, content and metadata together. H-NoAgg removes aggregation. A further late-binding condition adds a fixed verification reminder to S+.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/main.pdf}
+\caption{Flash on 60 paired families. (a) Success at three loads with and without query access. (b) Accuracy and mean standalone cost at 36K. Each summary arm pays the full preparation cost. The queryable preview (T+) and queryable raw records (R+) solve the same number of tasks at different token costs.}
+\label{fig:main}
+\end{figure*}
+
+\subsection{Execution, scoring and inference}
+Flash and Pro denote the recorded \texttt{deepseek-flash} and \texttt{deepseek-v4-pro} chat configurations. Both disabled thinking, requested temperature 1 and used local tools. Each run allowed six executor requests of up to 512 output tokens, with up to two calls per round and ten calls over five tool rounds. The last request required a final answer. Each task-load-arm condition ran once. Network retries resumed persisted requests. Model and formatting failures stayed in the denominator.
+
+Semantic exact match, the prespecified accuracy endpoint, requires a correct integer in a unique, unambiguous terminal JSON answer object. The frozen parser permits leading prose. It rejects bare prose numbers, malformed objects, ambiguous answers and JSON followed by a closing Markdown fence. Strict exact match, a secondary measure of machine-consumable output, requires the answer object alone. Both score the submitted answer. Standalone end-to-end (E2E) tokens include provider input and output across turns and charge each summary arm its full preparation cost. Executor-only cost excludes preparation. Physical usage counts each shared summary once.
+
+The 60 target families are the resampling units. We retained pairing across arms, loads and models, with 10,000 bootstrap draws within domain-by-dependency strata (seed 75062026). Token effects use ratios of means. Two-arm accuracy comparisons use exact McNemar tests, with Holm adjustment for the three largest-load access tests. Four-cell interactions use paired bootstrap intervals. All intervals are 95\%. Before formal evaluation, we chose five percentage points (pp) as an illustrative operational tolerance. On 60 tasks this equals three net successes. The joint criterion requires that the lower limit for H-minus-T+ accuracy exceed $-5$ pp and the upper limit for the H/T+ token ratio fall below one.
+
+\section{Results}
+\subsection{A handle saves tokens but misses the accuracy margin}
+At 36K, Flash H solved 53/60 and T+ solved 58/60. H alone solved two tasks and T+ alone solved seven. The two-sided exact McNemar test did not establish superiority ($p=0.180$). The H-minus-T+ accuracy difference was $-8.33$ pp [$-16.67$, $0.00$], so noninferiority was not established. H averaged 6,750 E2E tokens against 8,715 for T+, a ratio of 0.775 [0.729, 0.827] that met the efficiency criterion. A post-hoc strict-score sensitivity check gave 48/60 versus 50/60, or $-3.33$ pp [$-13.33$, $+6.67$]. Its lower limit also fell below the margin. At 12K the semantic difference was $-8.33$ pp [$-15.00$, $-3.33$]. Table~\ref{tab:main} reports both scores at every load.
+
+\begin{table}[t]
+\centering
+\caption{Flash success counts and token cost by load. Both semantic and strict counts are out of 60. Tokens are mean standalone E2E provider tokens in thousands.}
+\label{tab:main}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}l rr rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{2K} & \multicolumn{2}{c}{12K} & \multicolumn{2}{c}{36K}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Arm & Sem./strict & Tokens & Sem./strict & Tokens & Sem./strict & Tokens\\
+\midrule
+\input{cells.tex}
+\end{tabular*}
+\end{table}
+
+\subsection{Access helps even when the raw rows are visible}
+At 36K, R+ exceeded R0 by 30.0 pp [18.3, 41.7], T+ exceeded T0 by 95.0 [90.0, 100.0] and S+ exceeded S0 by 85.0 [76.7, 91.7] (Fig.~\ref{fig:main}). All three Holm-adjusted $p$ values were below 0.001. These comparisons estimate the joint benefit of record access, filtering and single-handle computation. From 2K to 36K the paired access gain grew by 20.0 pp [8.3, 33.3] for previews, 30.0 [15.0, 45.0] for summaries and +8.3 pp [$-6.7$, 23.3] for raw records. R0 solved 47, 52 and 40 tasks across the tiers.
+
+A post-hoc audit counted the fraction of annotated protected records shown in full in the initial view. At 36K, 41/60 previews showed zero complete protected records. On those same tasks T0 solved 1/41 and T+ solved 41/41 (strict, 0/41 and 37/41). On the 19 previews with partial coverage, the semantic counts were 0/19 and 17/19. R0 and R+ already had full coverage and solved 40/60 and 58/60. Thus restoring omitted rows cannot explain every access gain. A subset of rows or a derived statistic may suffice for an answer. Coverage and answer sufficiency for free-text summaries remain unknown under this audit.
+
+At 36K, S+ averaged 40,702 standalone tokens. The H/S+ ratio was 0.166 [0.156, 0.177]. Even excluding preparation, H used 12.8\% fewer tokens than S+. Reusing one summary $k$ times at fixed mean executor cost $C_{\rm exec}$ and preparation cost $C_{\rm sum}$ gives the per-use cost
+\begin{equation}
+ C_{\mathrm{S+}}(k) = C_{\rm exec} + C_{\rm sum}/k
+ = 7{,}738.63 + 32{,}963.48/k .
+ \label{eq:reuse}
+\end{equation}
+This analytical cost first falls below T+ at 34 uses. Its asymptote exceeds H, so there is no finite crossover with H. Repeated queries were not measured. At 2K, H used 34.6\% more tokens than R0 and solved five more tasks. Their mean observed times were 24.3 and 14.9 seconds.
+
+\subsection{Question timing matters most without recovery}
+At 12K, early question visibility changed S0 success from 1/30 to 21/30 and S+ from 29/30 to 26/30. The early-minus-late change for S+ minus the corresponding change for S0 was $-26.7$ pp [$-43.3$, $-10.0$] at 2K, $-76.7$ [$-90.0$, $-63.3$] at 12K and $-40.0$ [$-56.7$, $-23.3$] at 36K (Fig.~\ref{fig:timing}). Across loads, advance knowledge of the question helped summary-only execution more than queryable summarization.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/timing.pdf}
+\caption{Question timing on 30 paired Flash families. (a) Bar heights give semantic accuracy at 12K. Labels give successes out of 30. (b) The early-minus-late change in S+ accuracy minus the same change in S0, with paired stratified 95\% intervals. Negative values indicate a larger timing gain without query access.}
+\label{fig:timing}
+\end{figure*}
+
+On the 90 matched task-load observations, late S+ made a nonempty read on 90 and early S+ on 56. Eight early trajectories across seven families answered incorrectly without a successful nonempty read, compared with zero paired late trajectories. Across all 180 late S+ runs, every run made a nonempty read and 179 retrieved evidence overlapping the target.
+
+\subsection{Where the handle loses accuracy}
+At 36K, H and T+ both solved all 20 single-table filters. H solved 19/20 joins and 14/20 exception tasks, compared with 20/20 and 18/20 for T+. Exceptions accounted for four of the five net losses. H used fewer mean tokens for filters (3,028 versus 5,012), joins (6,733 versus 9,022) and exceptions (10,489 versus 12,112). These small class samples cannot isolate the effect of an individual preview row.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/boundary.pdf}
+\caption{Dependency and model comparisons. (a) Bar heights give Flash semantic accuracy at 36K. Labels give successes out of 20 per class. (b) On the common 30 families, the Pro H-minus-T+ accuracy difference minus its Flash counterpart. Paired stratified 95\% intervals include zero at 36K.}
+\label{fig:boundary}
+\end{figure*}
+
+Both arms succeeded on 51/60 tasks. Each of the remaining nine had one successful arm, and eight involved exceptions. In six of the nine, both arms obtained certified sufficient support from projections or qualifying aggregates covering every protected record under the audit rules. The certificate can miss initial evidence and alternative derivations. Five of H's seven failures had sufficient support, followed by four wrong integers and one unparseable answer. Six of seven S+ failures had sufficient support followed by a wrong integer.
+
+Three post-hoc cases localize different failures. In runway task B14 both calculators summed the same lengths to the correct 7,775. H submitted 11,942 and T+ submitted 7,775. In B13 both aggregates returned 3,281, but H enclosed its JSON answer in a Markdown fence that the parser rejected. In B20 two H queries requested 50 rows, above the limit of 25. H obtained certified support for 7/11 records and T+ for 11/11. These traces distinguish incomplete reads from errors after a correct tool result and from format rejection. They leave the cause of each outcome unresolved.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=\textwidth]{figures/policy.pdf}
+\caption{Out-of-fold family replay on 180 instances. (a) Markers give empirical accuracy and mean token cost. Lines connect penalties in order, and rings mark the original $\lambda=0.02$ point. (b) Paired utility differences (CSOP minus each control) with conditional 95\% intervals. Coincident estimates share a marker at the four lowest penalties. The supplement shows all seven static arms and their theoretical mixture boundaries.}
+\label{fig:policy}
+\end{figure*}
+
+\subsection{Executor substitution and interface ablations}
+On the common 30 families at 36K, the H/T+ token ratio was 0.779 [0.726, 0.840] for Flash and 0.690 [0.634, 0.752] for Pro. Pro H and T+ solved 28/30 and 30/30, with strict scores of 25/30 and 26/30. Both H failures were invalid JSON. The semantic difference of $-6.7$ pp [$-13.3$, 0.0] also missed the five-point margin. The change from Flash to Pro in the H-minus-T+ accuracy difference was +13.3 pp [6.7, 20.0] at 12K and +10.0 [0.0, 20.0] at 36K (Fig.~\ref{fig:boundary}). The 2K interval crossed zero.
+
+At 36K, H solved 25/30 and H-Opaque 28/30, a difference of $-10.0$ pp [$-20.0$, 0.0]. H used 0.855 [0.793, 0.931] times H-Opaque's tokens. Removing schema and samples together changes both initial content and lookup requirements. H-NoAgg solved 27/30 versus 25/30 for H. The H/H-NoAgg token ratio was 1.145 [1.015, 1.300]. Removing aggregation also changes the tool schema. Adding a verification reminder to late S+ gave a difference of 0.0 pp [$-13.3$, 10.1] and a token ratio of 1.011 [0.999, 1.024]. The reminder was tested only with late summaries.
+
+\section{Exploratory Cost-Sensitive Observation Policy}
+We selected R0, H and T+ after inspecting the formal results. All three outcomes are available for each of 180 Flash snapshots, allowing offline evaluation of a choice made before the question arrives. Our cost-sensitive observation policy (CSOP) assigns one utility unit to a correct answer and charges $\lambda$ per thousand standalone E2E provider tokens. Expected binary success equals success probability. CSOP chooses the action with the highest estimated success reward after charging its predicted token cost.
+
+The six public snapshot features $x$ comprise log one plus raw proxy length, handle count, total and maximum rows, mean schema width and mean column repetition. Repetition is one minus the distinct-value fraction, averaged over handle-columns. Each arm has a logistic predictor $\hat p_a$ of semantic success and a ridge predictor $\hat c_a$ of cost in thousands of tokens. Both use unit L2 regularization and training-only standardization. The decision rule is
+\begin{equation}
+ \hat a_\lambda(x)=
+ \operatorname*{arg\,max}_{a\in\{\mathrm{R0},\,\mathrm{H},\,\mathrm{T+}\}}
+ \bigl[\hat p_a(x)-\lambda\max(0,\hat c_a(x))\bigr].
+ \label{eq:policy}
+\end{equation}
+Ties follow alphabetical order (H, R0, T+). Features exclude questions, identifiers, domain and task labels, reference paths, responses and realized costs. Each fold excludes all three loads of one family from training. Train-static chooses the arm with the highest mean training utility overall. Load-only makes that choice separately for each load.
+
+Seven penalties were fixed before the exploratory evaluation. At the original illustrative $\lambda=0.02$, CSOP solved 170/180 at 7,296.75 mean tokens. Both controls always chose T+, solving 173/180 at 8,220.61. The utility comparison remained inconclusive at $+0.0018$ [$-0.0170$, $0.0176$]. The same choices gave 146 versus 147 strict successes. Pooling the domain holdouts gave $+0.0035$ [$-0.0155$, $0.0195$] versus Load-only.
+
+At $\lambda=0.04$, CSOP solved 168/180 at 6,898.74 mean tokens. Its utility difference was $+0.1175$ [0.0808, 0.1585] versus Load-only and $+0.0625$ [0.0249, 0.1071] versus Train-static. A post-hoc audit reproduced the recorded training choices. T+ and H had nearly equal mean utility within each tier. Leaving one family out changed the training winner to H on 18/180 test instances. In all 18, T+ succeeded and H failed. The control chose T+ on the remaining 162. R0 also competed in every fold. Within each tier the choice was stable across folds at the other six penalties.
+
+With fixed T+ as a common reference, CSOP gained $+0.0251$ [$-0.0046$, $0.0496$] over T+, and T+ gained $+0.0924$ over Load-only. Together these two differences account arithmetically for the $+0.1175$ contrast. Thus the size of the latter contrast depends substantially on the baseline's sensitivity to the left-out family. Across domain holdouts the CSOP difference was $+0.0509$ [0.0151, 0.0856] versus Load-only and $+0.0195$ [$-0.0118$, $0.0460$] versus fixed T+.
+
+At the two highest penalties, family-held-out CSOP utility differed from Load-only by $-0.0306$ [$-0.0604$, $-0.0002$] at $\lambda=0.08$ and $-0.0430$ [$-0.0739$, $-0.0167$] at $0.16$. Figure~\ref{fig:policy} shows all seven penalties. Intervals condition on the recorded rollouts and selected actions.
+
+\section{Limitations and Discussion}
+The 60 families span three fixed domains with recurring templates, shared background rows and public dictionaries. Development targets were separate, though source facts may occur in pretraining. Exceptions are semi-synthetic. Once the target key was known, the numerical interval removed no further fact rows in any snapshot. In 24 of 30 group-based snapshots a dimension condition was also redundant. The tasks stress identifying entities and reconciling revisions more than rejecting plausible distractors within an entity. Live streams can change, impose permissions or admit multiple valid free-text answers.
+
+The store bundles recovery, filtering and exact aggregation. Isolating their contributions would require matched budgets and tool schemas as capabilities are added. Isolating the initial token budget would require fixing row selection, format and access while varying only the budget. The ablations and reminder use 30 families. In exception tasks, initial views showed a protected revision in 14/20 cases for T+ and 3/20 for H. Both lacked an initial protected revision in six cases, all solved by T+. Such associations cannot identify a causal effect of an individual revision on subsequent reconciliation. Terminal format affects both scores.
+
+One rollout per condition and two executor configurations limit inference. Pro reused Flash summaries, and the diagnostic subset reuses half the main families. The paired intervals condition on these families and recorded outputs. They exclude uncertainty from new generations, unseen workloads or repeated fitting. Earlier outcomes motivated the policy actions and features, related templates occur across folds, and domain holdout covers only three domains. Probability calibration and prospective policy performance need independent evaluation.
+
+Provider tokens exclude local queries, snapshot creation, storage and feature extraction. Timing and prices depend on caches, scheduling, service conditions and tool rounds. Shared physical usage differs from charging each arm full preparation. Formal usage was valued at about USD 4.46. The wider ledger also records development and an unresolved upper bound for interrupted requests. One development calibration addressed summary format. The scoring amendment and Pro preview control preceded the formal freeze. Network recovery retained saved replies independently of accuracy.
+
+\section{Conclusion}
+Bounded queries improved accuracy even when the initial context already held all records. This interface combined retrieval with filtering and computation. At the largest load the handle saved tokens over the queryable preview but failed the prespecified accuracy noninferiority criterion. A correct tool result could still precede a wrong final answer. For the exploratory selector, the strongest gain over load-only selection coincided with unstable training choices near a utility tie. Its comparison with the fixed preview at that penalty was inconclusive. These findings tie the observed trade-offs to the tested interfaces, workload and cost assigned to tokens.
+
+\section*{Author Contributions}
+The proposed authors will confirm their individual contributions and approve the manuscript before course submission.
+
+\section*{AI Assistance Disclosure}
+Gemini and ChatGPT assisted with research planning and protocol review. ChatGPT and Claude contributed to diagnostic review and interpretation. Codex assisted with implementation, verification, analysis and manuscript preparation. The student authors are responsible for reviewing the evidence and the final submission.
+
+
+\IEEEtriggeratref{2}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
