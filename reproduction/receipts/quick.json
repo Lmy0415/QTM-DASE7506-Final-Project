@@ -1,0 +1,23 @@
+{
+  "mode": "quick",
+  "status": "PASS",
+  "python": "3.11.2",
+  "platform": "Darwin",
+  "seconds": 1.31,
+  "model_calls": 0,
+  "metrics": {
+    "trajectories": 2160,
+    "summaries": 270,
+    "standalone_tokens": 41492423
+  },
+  "checks": [
+    {
+      "check": "paired-statistics",
+      "seconds": 0.79
+    },
+    {
+      "check": "table-II",
+      "seconds": 0.02
+    }
+  ]
+}

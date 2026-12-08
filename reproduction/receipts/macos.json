@@ -1,0 +1,18 @@
+{
+  "quick": {
+    "returncode": 0,
+    "seconds": 1.364,
+    "peak_subprocess_rss_bytes": 114704384
+  },
+  "full": {
+    "returncode": 0,
+    "seconds": 14.412,
+    "peak_subprocess_rss_bytes": 230146048
+  },
+  "python": "3.11.2",
+  "platform": "macOS arm64",
+  "venv_mib": 391.0,
+  "checkout_mib": 14.2,
+  "installed_tex_on_replay_path": false,
+  "model_calls": 0
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "full",
+  "status": "PASS",
+  "python": "3.11.2",
+  "platform": "Darwin",
+  "seconds": 14.33,
+  "model_calls": 0,
+  "metrics": {
+    "trajectories": 2160,
+    "summaries": 270,
+    "standalone_tokens": 41492423,
+    "dual_truth_snapshots": 180,
+    "refit_action_matches": 7560
+  },
+  "checks": [
+    {
+      "check": "paired-statistics",
+      "seconds": 0.8
+    },
+    {
+      "check": "table-II",
+      "seconds": 0.02
+    },
+    {
+      "check": "csop-refit",
+      "seconds": 3.61
+    },
+    {
+      "check": "d1-context_checks",
+      "seconds": 0.09
+    },
+    {
+      "check": "d1-coverage",
+      "seconds": 4.4
+    },
+    {
+      "check": "d1-policy",
+      "seconds": 0.48
+    },
+    {
+      "check": "d1-strict",
+      "seconds": 0.18
+    },
+    {
+      "check": "d1-behavior",
+      "seconds": 0.21
+    },
+    {
+      "check": "d1-visibility_pairs",
+      "seconds": 0.03
+    },
+    {
+      "check": "d1-independent",
+      "seconds": 0.76
+    },
+    {
+      "check": "figures",
+      "seconds": 1.49
+    },
+    {
+      "check": "policy-figure",
+      "seconds": 0.7
+    },
+    {
+      "check": "engineering",
+      "seconds": 0.1
+    }
+  ]
+}
