@@ -1,0 +1,542 @@
+[
+  {
+    "instance": "B01-2K",
+    "base": "B01",
+    "domain": "aviation",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 20482 to filter runways. Keep rows with width_ft between 150 and 150 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "28c5110e9c0dbccb27055312f94f094e64b4b4a051526c1aab3142679c65b053"
+  },
+  {
+    "instance": "B01-36K",
+    "base": "B01",
+    "domain": "aviation",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 20482 to filter runways. Keep rows with width_ft between 150 and 150 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "306269aee595eeb70ef48d5bb4458afaceb845f381012614e1840ae4777d41c3"
+  },
+  {
+    "instance": "B02-2K",
+    "base": "B02",
+    "domain": "aviation",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 5296 to filter runways. Keep rows with width_ft between 150 and 165 inclusive. What is the maximum length_ft?",
+    "snapshot_hash": "e604590a2b7cc15c0671d56893b9d3b0e360e1097ed7c461f7a8bc9389f6c9b2"
+  },
+  {
+    "instance": "B02-36K",
+    "base": "B02",
+    "domain": "aviation",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 5296 to filter runways. Keep rows with width_ft between 150 and 165 inclusive. What is the maximum length_ft?",
+    "snapshot_hash": "851d856af27dcac7ad40cee2a22cd60a1293e86e7aa38ec818d072bb86ac2aa2"
+  },
+  {
+    "instance": "B05-2K",
+    "base": "B05",
+    "domain": "aviation",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 1801 to filter runways. Keep rows with width_ft between 75 and 100 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "fa02860e7cb729a8774600219de6aa319cb8c80e92779c05ca117396af70d40f"
+  },
+  {
+    "instance": "B05-36K",
+    "base": "B05",
+    "domain": "aviation",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 1801 to filter runways. Keep rows with width_ft between 75 and 100 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "c67bc576a5983ba07091f25177417f745c7cb5d7afd44b2a57b670a862342e96"
+  },
+  {
+    "instance": "B06-2K",
+    "base": "B06",
+    "domain": "aviation",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 12401 to filter runways. Keep rows with width_ft between 35 and 55 inclusive. What is the maximum length_ft?",
+    "snapshot_hash": "bc3d30ec9255b0b50cbec5ea06f2bb68827c2ad540f3cf157cb255f2e39e2e84"
+  },
+  {
+    "instance": "B06-36K",
+    "base": "B06",
+    "domain": "aviation",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 12401 to filter runways. Keep rows with width_ft between 35 and 55 inclusive. What is the maximum length_ft?",
+    "snapshot_hash": "9b02ce2c552457bc0a9f71be4004fae913e819d92214ed790175fda3ec2610ed"
+  },
+  {
+    "instance": "B08-2K",
+    "base": "B08",
+    "domain": "aviation",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, look up region_name \"Indiana\" in regions. In airports, select the associated records with facility_type equal to \"closed\". Use their airport_id values to filter runways. Keep rows with width_ft between 45 and 75 inclusive. What is the minimum length_ft?",
+    "snapshot_hash": "92dc1769d5a691693e000ed7377f3413ade77e4645a87a58e478e6f3a1c9547b"
+  },
+  {
+    "instance": "B08-36K",
+    "base": "B08",
+    "domain": "aviation",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, look up region_name \"Indiana\" in regions. In airports, select the associated records with facility_type equal to \"closed\". Use their airport_id values to filter runways. Keep rows with width_ft between 45 and 75 inclusive. What is the minimum length_ft?",
+    "snapshot_hash": "67e3ebbb9a3310c2ce357b97161f5a06ffc6ccaa64f4a9a92fcf210d40435fdd"
+  },
+  {
+    "instance": "B10-2K",
+    "base": "B10",
+    "domain": "aviation",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, look up region_name \"Atlántida Department\" in regions. In airports, select the associated records with facility_type equal to \"medium_airport\". Use their airport_id values to filter runways. Keep rows with width_ft between 98 and 147 inclusive. What is the sum of length_ft?",
+    "snapshot_hash": "b6ac00b4031a0988cbb8c1d60899444ee2e93285b132acc39b700eaa66e1293e"
+  },
+  {
+    "instance": "B10-36K",
+    "base": "B10",
+    "domain": "aviation",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, look up region_name \"Atlántida Department\" in regions. In airports, select the associated records with facility_type equal to \"medium_airport\". Use their airport_id values to filter runways. Keep rows with width_ft between 98 and 147 inclusive. What is the sum of length_ft?",
+    "snapshot_hash": "1721b97d4a55430322e03995eb3f11841327415cee799d139e92a8b939e85a14"
+  },
+  {
+    "instance": "B13-2K",
+    "base": "B13",
+    "domain": "aviation",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, resolve ident \"YPPD\" in airports. Use its airport_id to filter runways. Keep rows with width_ft between 59 and 148 inclusive. What is the minimum length_ft?",
+    "snapshot_hash": "afb8c7504a51fa948c9ef9900268f6f2db47e913008a960ecd0e12a9da47c218"
+  },
+  {
+    "instance": "B13-36K",
+    "base": "B13",
+    "domain": "aviation",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, resolve ident \"YPPD\" in airports. Use its airport_id to filter runways. Keep rows with width_ft between 59 and 148 inclusive. What is the minimum length_ft?",
+    "snapshot_hash": "3bba02f5c02ba2ad2b7b368f43f001b01b6cad66820a23811970683815073230"
+  },
+  {
+    "instance": "B14-2K",
+    "base": "B14",
+    "domain": "aviation",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 2342 to filter runways. Keep rows with width_ft between 33 and 59 inclusive. Reconcile the synthetic audit_revisions by runway_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the sum of length_ft?",
+    "snapshot_hash": "9948905e05fcb888f5106f7d6097af39d1e6ed792273572c654406ae214e4ecb"
+  },
+  {
+    "instance": "B14-36K",
+    "base": "B14",
+    "domain": "aviation",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 2342 to filter runways. Keep rows with width_ft between 33 and 59 inclusive. Reconcile the synthetic audit_revisions by runway_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the sum of length_ft?",
+    "snapshot_hash": "2433e01f4314202c1020a73d14bc57d283dfd2144aa1ad7254761150a8ee5bd3"
+  },
+  {
+    "instance": "B15-2K",
+    "base": "B15",
+    "domain": "aviation",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve ident \"LA27\" in airports. Use its airport_id to filter runways. Keep rows with width_ft between 20 and 40 inclusive. Reconcile the synthetic audit_revisions by runway_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the maximum length_ft?",
+    "snapshot_hash": "19155b8c99839b0b59ca59aec704a32c3f25403fc8289517db0b811f5f7bed83"
+  },
+  {
+    "instance": "B15-36K",
+    "base": "B15",
+    "domain": "aviation",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve ident \"LA27\" in airports. Use its airport_id to filter runways. Keep rows with width_ft between 20 and 40 inclusive. Reconcile the synthetic audit_revisions by runway_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the maximum length_ft?",
+    "snapshot_hash": "f261d525b19c7266d2e304658b57bf6be005e869e5cd2c1c5e7f5e861a2a5b2f"
+  },
+  {
+    "instance": "B16-2K",
+    "base": "B16",
+    "domain": "aviation",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, use airport_id equal to 4503 to filter runways. Keep rows with width_ft between 98 and 200 inclusive. Reconcile the synthetic audit_revisions by runway_id. Ignore changes after effective_day 22. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the minimum length_ft?",
+    "snapshot_hash": "3901573bbd66f645a49abe618e4572c8cff405693acccb89113ceb02373b925b"
+  },
+  {
+    "instance": "B16-36K",
+    "base": "B16",
+    "domain": "aviation",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, use airport_id equal to 4503 to filter runways. Keep rows with width_ft between 98 and 200 inclusive. Reconcile the synthetic audit_revisions by runway_id. Ignore changes after effective_day 22. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the minimum length_ft?",
+    "snapshot_hash": "4818d7675766b9462aa7ebf5af629f265af853b6b2310e6fd25cb97ea82db215"
+  },
+  {
+    "instance": "B23-2K",
+    "base": "B23",
+    "domain": "baseball",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use season_id equal to \"1997-NL-HOU\" to filter batting_stints. Keep rows with games between 29 and 60 inclusive. What is the sum of hits?",
+    "snapshot_hash": "0b6782b2c25fa9ee2d4ae96acfc5fa15d3ebed62ad89dca960b3ae0c4a95edeb"
+  },
+  {
+    "instance": "B23-36K",
+    "base": "B23",
+    "domain": "baseball",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use season_id equal to \"1997-NL-HOU\" to filter batting_stints. Keep rows with games between 29 and 60 inclusive. What is the sum of hits?",
+    "snapshot_hash": "763ae6b2d44ffab9fdb861f4fbf78a5f6cd70c123f081c4b20f0f065c1eeb2be"
+  },
+  {
+    "instance": "B25-2K",
+    "base": "B25",
+    "domain": "baseball",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use season_id equal to \"1940-AL-DET\" to filter batting_stints. Keep rows with games between 26 and 139 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "0d247ed1d022188eb09365ce6deb07f0bbe9f8d19f1f1816914c53e8088fdb56"
+  },
+  {
+    "instance": "B25-36K",
+    "base": "B25",
+    "domain": "baseball",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use season_id equal to \"1940-AL-DET\" to filter batting_stints. Keep rows with games between 26 and 139 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "b975df6ea5a72ac931842bf50529db291b75072ee056d5d8f21ebe24284444ef"
+  },
+  {
+    "instance": "B27-2K",
+    "base": "B27",
+    "domain": "baseball",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use season_id equal to \"1930-NNL-SLS\" to filter batting_stints. Keep rows with games between 59 and 90 inclusive. What is the maximum hits?",
+    "snapshot_hash": "685cefa66d00d80c4c1e613476545e21d281c120e9e2de106579114b1bd0a383"
+  },
+  {
+    "instance": "B27-36K",
+    "base": "B27",
+    "domain": "baseball",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use season_id equal to \"1930-NNL-SLS\" to filter batting_stints. Keep rows with games between 59 and 90 inclusive. What is the maximum hits?",
+    "snapshot_hash": "1d588ff35bffdc96e6710abb9c61d8e9090ebe50d7cea1e524e60ece02989adf"
+  },
+  {
+    "instance": "B28-2K",
+    "base": "B28",
+    "domain": "baseball",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, look up franchise_name \"Chicago Whales\" in franchises. In team_seasons, select the associated records with league equal to \"FL\". Use their season_id values to filter batting_stints. Keep rows with games between 23 and 50 inclusive. What is the minimum hits?",
+    "snapshot_hash": "c88ba3fc914dd0c1d0b4730f7be5e620c2af4dd86747f684fb4f8de9c1240969"
+  },
+  {
+    "instance": "B28-36K",
+    "base": "B28",
+    "domain": "baseball",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, look up franchise_name \"Chicago Whales\" in franchises. In team_seasons, select the associated records with league equal to \"FL\". Use their season_id values to filter batting_stints. Keep rows with games between 23 and 50 inclusive. What is the minimum hits?",
+    "snapshot_hash": "81c4109bf81cd621708a752f509bfaefddfb20394bfa2dfe104e010087572982"
+  },
+  {
+    "instance": "B30-2K",
+    "base": "B30",
+    "domain": "baseball",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, look up franchise_name \"St. Louis Cardinals\" in franchises. In team_seasons, select the associated records with league equal to \"NL\". Use their season_id values to filter batting_stints. Keep rows with games between 3 and 6 inclusive. What is the sum of hits?",
+    "snapshot_hash": "5bf87aadef7e515fbe2310b1e03e3d6d213b142136611c0fc7b05c3ab939e4d5"
+  },
+  {
+    "instance": "B30-36K",
+    "base": "B30",
+    "domain": "baseball",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, look up franchise_name \"St. Louis Cardinals\" in franchises. In team_seasons, select the associated records with league equal to \"NL\". Use their season_id values to filter batting_stints. Keep rows with games between 3 and 6 inclusive. What is the sum of hits?",
+    "snapshot_hash": "abd1abc74a1b6375c61f6c38eb51625b5e81365edf70dd567b5f0228b3ea129d"
+  },
+  {
+    "instance": "B31-2K",
+    "base": "B31",
+    "domain": "baseball",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, resolve season_label \"2012 Los Angeles Angels of Anaheim\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 139 and 140 inclusive. What is the maximum hits?",
+    "snapshot_hash": "92089d3d4a2bf3fe7297360074b28ff6e0cf2a26fc0b49800dc3744424dfb283"
+  },
+  {
+    "instance": "B31-36K",
+    "base": "B31",
+    "domain": "baseball",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, resolve season_label \"2012 Los Angeles Angels of Anaheim\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 139 and 140 inclusive. What is the maximum hits?",
+    "snapshot_hash": "1dadfcd78851f8d322dc6c1ccbaa0384153b2e666cb1d881aafb3cf389343a8b"
+  },
+  {
+    "instance": "B33-2K",
+    "base": "B33",
+    "domain": "baseball",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, resolve season_label \"1903 Brooklyn Superbas\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 78 and 78 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "037cce319f1e1a4951a1de830ba67cfad0574b5f7888bf11ead7f81acaa09d6d"
+  },
+  {
+    "instance": "B33-36K",
+    "base": "B33",
+    "domain": "baseball",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, resolve season_label \"1903 Brooklyn Superbas\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 78 and 78 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "b9e823b01e4b7b9072431cc1a51e44d4b89952053e8487d368a679084b82f083"
+  },
+  {
+    "instance": "B34-2K",
+    "base": "B34",
+    "domain": "baseball",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve season_label \"1884 Boston Reds\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 1 and 47 inclusive. Reconcile the synthetic audit_revisions by stint_id. Ignore changes after effective_day 26. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the maximum hits?",
+    "snapshot_hash": "fae5b4596b00d02df1055ad8455286470a676484e49cf7d700b6aeff224a872e"
+  },
+  {
+    "instance": "B34-36K",
+    "base": "B34",
+    "domain": "baseball",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve season_label \"1884 Boston Reds\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 1 and 47 inclusive. Reconcile the synthetic audit_revisions by stint_id. Ignore changes after effective_day 26. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the maximum hits?",
+    "snapshot_hash": "f8e4ee44d47824ec30f65d7cc7f34da4652c13007100958215b107bce0f882f4"
+  },
+  {
+    "instance": "B36-2K",
+    "base": "B36",
+    "domain": "baseball",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve season_label \"1902 Boston Beaneaters\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 1 and 52 inclusive. Reconcile the synthetic audit_revisions by stint_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "aab963b5d88a09f87dbe71dbcbcd35a264e537a729954faf85ebfceabb9edda3"
+  },
+  {
+    "instance": "B36-36K",
+    "base": "B36",
+    "domain": "baseball",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve season_label \"1902 Boston Beaneaters\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 1 and 52 inclusive. Reconcile the synthetic audit_revisions by stint_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "fceabb04a01079300a5d0c966ad8795b05e1c1ed3a143011322415c217556c83"
+  },
+  {
+    "instance": "B38-2K",
+    "base": "B38",
+    "domain": "baseball",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve season_label \"2025 Milwaukee Brewers\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 5 and 130 inclusive. Reconcile the synthetic audit_revisions by stint_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the maximum hits?",
+    "snapshot_hash": "26aa39e9d47285245536666274f9c7e62188ec201c002db96f639e97720c1fbb"
+  },
+  {
+    "instance": "B38-36K",
+    "base": "B38",
+    "domain": "baseball",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve season_label \"2025 Milwaukee Brewers\" in team_seasons. Use its season_id to filter batting_stints. Keep rows with games between 5 and 130 inclusive. Reconcile the synthetic audit_revisions by stint_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the maximum hits?",
+    "snapshot_hash": "08e92a0e14dd467f08d302af8d16b3efe0db5c86c7ed8386936c082033f14724"
+  },
+  {
+    "instance": "B41-2K",
+    "base": "B41",
+    "domain": "food",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use food_id equal to 167831 to filter nutrient_entries. Keep rows with nutrient_id between 1130 and 1167 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "8d321a8388f9a6d80b6bb17dfcd0a5bd85e6d73e3d630d0b6a3c5282b191c0f3"
+  },
+  {
+    "instance": "B41-36K",
+    "base": "B41",
+    "domain": "food",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use food_id equal to 167831 to filter nutrient_entries. Keep rows with nutrient_id between 1130 and 1167 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "d62e67a008a0acbfd21ae38e88ac8a509d63adda79d8f01f050ec17be1ba4533"
+  },
+  {
+    "instance": "B45-2K",
+    "base": "B45",
+    "domain": "food",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use food_id equal to 170146 to filter nutrient_entries. Keep rows with nutrient_id between 1162 and 1175 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "e35ab307b240ea8c3813fcc801e2e830f639532d7e3ff906d5057021c002f2ec"
+  },
+  {
+    "instance": "B45-36K",
+    "base": "B45",
+    "domain": "food",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use food_id equal to 170146 to filter nutrient_entries. Keep rows with nutrient_id between 1162 and 1175 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "9c752776b9614879e45f0f62eb575bbd8a4da68e045ead58374e0c012fae7c36"
+  },
+  {
+    "instance": "B47-2K",
+    "base": "B47",
+    "domain": "food",
+    "type": "F",
+    "load": "2K",
+    "question": "In this snapshot, use food_id equal to 173258 to filter nutrient_entries. Keep rows with nutrient_id between 1095 and 1101 inclusive. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "3ba72bd85c3c0e690335a19450d70a12e61611af8eecfad4a07fce30c8f3b300"
+  },
+  {
+    "instance": "B47-36K",
+    "base": "B47",
+    "domain": "food",
+    "type": "F",
+    "load": "36K",
+    "question": "In this snapshot, use food_id equal to 173258 to filter nutrient_entries. Keep rows with nutrient_id between 1095 and 1101 inclusive. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "f155d1174acf112e6a7b60fad39c8cd364ac22d2a8ce1dcb4849330ae7f20974"
+  },
+  {
+    "instance": "B48-2K",
+    "base": "B48",
+    "domain": "food",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, look up category_name \"Beef Products\" in food_categories. In foods, select the associated records with publication_date equal to \"2019-04-01\". Use their food_id values to filter nutrient_entries. Keep rows with nutrient_id between 1170 and 1180 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "6f3ebd6099c3a05fbf4cfa226954043e1e248d959e4c1e7a41595a2a11691b91"
+  },
+  {
+    "instance": "B48-36K",
+    "base": "B48",
+    "domain": "food",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, look up category_name \"Beef Products\" in food_categories. In foods, select the associated records with publication_date equal to \"2019-04-01\". Use their food_id values to filter nutrient_entries. Keep rows with nutrient_id between 1170 and 1180 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "0b0da1fab996d1890261df7d4c59a12ebe1b44a8a31c9a5a93d641a84ccf2e9e"
+  },
+  {
+    "instance": "B49-2K",
+    "base": "B49",
+    "domain": "food",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, resolve description \"Lemonade, frozen concentrate, white\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1101 and 1162 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "e6b6fd9cd44b0f611c12fcf1e397818442116703665e159c8b5aacafdd428c0c"
+  },
+  {
+    "instance": "B49-36K",
+    "base": "B49",
+    "domain": "food",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, resolve description \"Lemonade, frozen concentrate, white\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1101 and 1162 inclusive. What is the number of surviving rows?",
+    "snapshot_hash": "b69be31913af59ac1061e9d81ad9ae45bfd8c903cbce07662f49a3f7f069e5bd"
+  },
+  {
+    "instance": "B51-2K",
+    "base": "B51",
+    "domain": "food",
+    "type": "J",
+    "load": "2K",
+    "question": "In this snapshot, resolve description \"Beets, cooked, boiled, drained\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1087 and 1092 inclusive. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "ad4247275f5c78fcf0cb6c54d8d565dd0fe9943a54cb6e51ab0e34de258b3ffc"
+  },
+  {
+    "instance": "B51-36K",
+    "base": "B51",
+    "domain": "food",
+    "type": "J",
+    "load": "36K",
+    "question": "In this snapshot, resolve description \"Beets, cooked, boiled, drained\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1087 and 1092 inclusive. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "5947749ae758d5abf97468af3efc88f29476b27ee416d18c954c8eadfa80cab8"
+  },
+  {
+    "instance": "B56-2K",
+    "base": "B56",
+    "domain": "food",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve description \"Rice and vermicelli mix, rice pilaf flavor, unprepared\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1093 and 1126 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "11d73d76fd4080fd755a86fdb52d64e44ede03b4b44e7260d4863a2078db5471"
+  },
+  {
+    "instance": "B56-36K",
+    "base": "B56",
+    "domain": "food",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve description \"Rice and vermicelli mix, rice pilaf flavor, unprepared\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1093 and 1126 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision at or below 2 per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "416319f417c756ae09b399c729e8dc33f4372221823df7a39f948bfaee23b1c3"
+  },
+  {
+    "instance": "B57-2K",
+    "base": "B57",
+    "domain": "food",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, use food_id equal to 171391 to filter nutrient_entries. Keep rows with nutrient_id between 1090 and 1098 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "39a9c793a45e8f499bfc252f8354a066b62bbc4b147897f5f3550659ca9b8ddb"
+  },
+  {
+    "instance": "B57-36K",
+    "base": "B57",
+    "domain": "food",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, use food_id equal to 171391 to filter nutrient_entries. Keep rows with nutrient_id between 1090 and 1098 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the number of surviving rows?",
+    "snapshot_hash": "2b58455ef1787f504bafde50d3b83c85b8e2982bdc8deea187b5bd6823619d17"
+  },
+  {
+    "instance": "B58-2K",
+    "base": "B58",
+    "domain": "food",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve description \"Turkey, ground, 85% lean, 15% fat, pan-broiled crumbles\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1167 and 1253 inclusive. Reconcile the synthetic audit_revisions by entry_id. Ignore changes after effective_day 22. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "e28019c203e95ddc6c95ec3e60788f7c188540206318c317da2bfb961306fe29"
+  },
+  {
+    "instance": "B58-36K",
+    "base": "B58",
+    "domain": "food",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve description \"Turkey, ground, 85% lean, 15% fat, pan-broiled crumbles\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1167 and 1253 inclusive. Reconcile the synthetic audit_revisions by entry_id. Ignore changes after effective_day 22. Use the largest effective_day, breaking ties by the largest revision per record, default to active, and exclude withdrawn records. What is the maximum amount_millionths_mg?",
+    "snapshot_hash": "0f1f619139529ddd0416fd0af59f99cae92b9f1e5e4533c9a1c4d60c197aa729"
+  },
+  {
+    "instance": "B60-2K",
+    "base": "B60",
+    "domain": "food",
+    "type": "C",
+    "load": "2K",
+    "question": "In this snapshot, resolve description \"Bacon, turkey, unprepared\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1101 and 1170 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the minimum amount_millionths_mg?",
+    "snapshot_hash": "b72c2f8e4891bdfa957c0e5616113e3dfc04e5a56168f5d7e22e478014261bfa"
+  },
+  {
+    "instance": "B60-36K",
+    "base": "B60",
+    "domain": "food",
+    "type": "C",
+    "load": "36K",
+    "question": "In this snapshot, resolve description \"Bacon, turkey, unprepared\" in foods. Use its food_id to filter nutrient_entries. Keep rows with nutrient_id between 1101 and 1170 inclusive. Reconcile the synthetic audit_revisions by entry_id. Use the largest revision per record, default to active, and exclude withdrawn records. What is the minimum amount_millionths_mg?",
+    "snapshot_hash": "469a88a2b69b0a1732e6a4f11c6cb0017a1b42c47dd5067030a769d3edbe34ee"
+  }
+]

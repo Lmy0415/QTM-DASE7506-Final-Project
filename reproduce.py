@@ -147,6 +147,8 @@ def start(args):
             run('policy-figure',w/'analysis/packet_3_2/figure4.py','--output',out/'figures')
             require(all((out/'figures'/(n+'.pdf')).stat().st_size>1000 for n in ('main','timing','boundary','policy')),'Missing regenerated figure')
             run('engineering',ROOT/'reproduction/test_portable.py',w)
+            from reproduction.extension.replay import replay as replay_extension
+            metrics.update(replay_extension(ROOT,w,out/'extension'))
         report=dict(mode=args.mode,status='PASS',python=platform.python_version(),platform=platform.system(),seconds=round(time.monotonic()-begin,2),model_calls=0,metrics=metrics,checks=checks)
         (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report))

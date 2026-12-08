@@ -9,4 +9,4 @@ Ziqi Wang, Maoyuan Li, Yang Guo and Qiushi Jiang contributed equally. All four s
 | Yang Guo | 25% | Statistical comparisons, ablations and policy evaluation |
 | Qiushi Jiang | 25% | Evidence coverage, failure diagnosis, reproducibility and visualization |
 
-The study distinguishes the completed original experiments from the later interface and preview-budget feasibility work. The authors share responsibility for interpreting the limits of that extension. The repository's packaging commits record automated delivery work. The PI confirmed the authorship and equal division. Individual review checklists are worksheets and do not serve as signatures or historical activity logs.
+The study distinguishes the completed original experiments from the subsequent matched interface and preview-budget experiments. The authors share responsibility for interpreting the limits of that extension. The repository's packaging commits record automated delivery work. The PI confirmed the authorship and equal division. Individual review checklists are worksheets and do not serve as signatures or historical activity logs.

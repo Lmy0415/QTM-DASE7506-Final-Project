@@ -1,6 +1,6 @@
 # Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?
 
-Course repository for DASE7506 Advanced Machine Learning Methods, The University of Hong Kong. Scientific source: tag `qtm-final-3.2`, commit `557538dd45c7f642252177e986e1e2463c793635`. This repository has its own Git history and contains the materials for group review.
+Course repository for DASE7506 Advanced Machine Learning Methods, The University of Hong Kong. Scientific source: tag `qtm-final-3.2`, commit `557538dd45c7f642252177e986e1e2463c793635`. This repository has its own Git history and provides the course paper, archived evidence and credential-free reproduction commands.
 
 ## Motivation and questions
 
@@ -45,9 +45,9 @@ python reproduce.py full --output reproduced/full
 
 Quick re-renders the 270 cached summaries, scores the final answer strings in all 2,160 trajectories, reconciles standalone provider tokens across recorded turns, recomputes the paired comparisons and both manuscript tables. Full also restores all 180 snapshots, compares independent SQL and Python truth, refits the fixed logistic and ridge models in a separate temporary directory, compares 7,560 decisions with their frozen counterparts, recomputes the D1 analyses, regenerates four vector figures and runs tool and scorer tests. Each command returns exit code 0 on success and writes `receipt.json`. An exception or integrity mismatch returns a nonzero exit code. The output directory contains per-step diagnostics. [Quick receipt](reproduction/receipts/quick.json) · [Full receipt](reproduction/receipts/full.json)
 
-On one clean Apple Silicon checkout with CPython 3.11.2, Quick took 1.36 seconds and Full took 14.41 seconds. The largest reported process used 109 MiB and 219 MiB respectively. The installed environment occupied 391 MiB and the Git checkout 14.2 MiB. Temporary replay files require additional space. [Measured resources](reproduction/receipts/macos.json)
+On one clean Apple Silicon checkout with CPython 3.11.2, Quick took 1.52 seconds and Full took 15.51 seconds. The reported peak process memory was 108 MiB and 216 MiB respectively. The installed environment occupied 391 MiB and the Git checkout 14.9 MiB. Temporary replay files require additional space. [Measured resources](reproduction/receipts/macos.json)
 
-Expected results include 41,492,423 standalone tokens, 51 formal summary cells, 135 contrast rows, and 140 policy interval rows. At 36K the matched zero-complete-row subset yields T+ 41/41 and T0 1/41. The 30-family follow-up passed offline feasibility. Its connection preflight exhausted its retry allowance before any of the 360 scheduled trajectories. The paper reports the completed original study. [Extension disposition](reproduction/extension/README.md)
+Expected results include 41,492,423 standalone tokens, 51 formal summary cells, 135 contrast rows, and 140 policy interval rows. At 36K the matched zero-complete-row subset yields T+ 41/41 and T0 1/41. The subsequent Flash study completed 360 new trajectories on the same 30 diagnostic families. It measures four tool-capability settings at 2K, five fixed preview budgets at 36K, and two representation-specific aggregation contrasts. Full replay also rescores these 360 outcomes and regenerates their response curve and interval tables. [Follow-up results and comparisons](results/extension/contrasts.csv)
 
 The article and compiled vector graphics are in `paper/`. The frozen snapshot and response projections are in `evidence/`, graded data in `results/`, policy and diagnostic tables in `analysis/`, implementation in `src/`, and replay methods in `reproduction/`. The archive contains model final answers, per-turn token counts, bounded tool events and summary text. Replayed values reconcile with the original records. The original account journal and provider request identifiers stay private.
 

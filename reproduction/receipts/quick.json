@@ -3,7 +3,7 @@
   "status": "PASS",
   "python": "3.11.2",
   "platform": "Darwin",
-  "seconds": 1.31,
+  "seconds": 1.44,
   "model_calls": 0,
   "metrics": {
     "trajectories": 2160,
@@ -13,7 +13,7 @@
   "checks": [
     {
       "check": "paired-statistics",
-      "seconds": 0.79
+      "seconds": 0.89
     },
     {
       "check": "table-II",
