@@ -1,12 +1,13 @@
-# Author contributions
+# Author Contributions
 
-The four of us contributed equally to this study. We jointly interpreted the results and reviewed the full manuscript.
+Ziqi Wang focused on the literature review, research problem formulation, benchmark construction, and the design and evaluation of experiments on initial observation representations and question timing.
 
-| Author | Share | Scientific responsibilities |
-|---|---:|---|
-| Ziqi Wang | 25% | Literature review, problem formulation and experimental design review |
-| Maoyuan Li | 25% | The agent harness, query interfaces, experimental pipeline and cost-sensitive policy |
-| Yang Guo | 25% | Evaluation, statistical inference, ablation analysis and policy evaluation |
-| Qiushi Jiang | 25% | Evidence coverage, failure diagnostics, reproducibility checks and visualization |
+Maoyuan Li focused on the agent harness, query interface implementation, experimental pipeline, controlled capability interventions, and the development of the cost-sensitive observation policy.
 
-The individual worksheets in [reproduction/review](reproduction/review/) identify evidence that each author can check in the original study and the follow-up.
+Yang Guo focused on experimental design and execution, evaluation methodology, preview-budget experiments, statistical inference, and the evaluation of ablation studies and the observation-selection policy.
+
+Qiushi Jiang focused on benchmark construction and validation, experimental feasibility, capability and preview-budget interventions, evidence-coverage analysis, failure diagnostics, and reproducibility.
+
+All four authors share responsibility for research planning, experimental validation, interpretation of results, manuscript preparation, and full manuscript review.
+
+We agreed on a workload allocation of 25% per author.

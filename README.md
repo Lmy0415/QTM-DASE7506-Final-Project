@@ -75,4 +75,4 @@ USD 2.00 is an example hard cap and may cover only part of the queue. The origin
 
 The three fixed domains, recurring templates and semi-synthetic exceptions limit generalization. The query interface combines access with exact computation. Local query execution and feature extraction fall outside provider token counts. The policy analysis is exploratory, and its intervals condition on the saved rollouts and decisions. The paper discusses the remaining limitations.
 
-We contributed equally. Our roles and use of research tools are documented in [Author contributions](CONTRIBUTIONS.md) and [AI assistance](AI_DISCLOSURE.md). The original scientific archive is identified by `qtm-final-3.2` at `557538dd45c7f642252177e986e1e2463c793635`.
+Our roles and use of research tools are documented in [Author contributions](CONTRIBUTIONS.md) and [AI assistance](AI_DISCLOSURE.md). The original scientific archive is identified by `qtm-final-3.2` at `557538dd45c7f642252177e986e1e2463c793635`.
