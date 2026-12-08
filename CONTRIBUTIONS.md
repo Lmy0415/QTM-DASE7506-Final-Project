@@ -2,7 +2,7 @@
 
 The frozen experiments, analyses and manuscript predate these assignments. The percentages below describe the review and collaboration workload allocated to each member. All four share responsibility for interpreting the results and reviewing the full manuscript. Each member will confirm their actual work and final share after review.
 
-| Member | Planned share | Individual review responsibilities | Review record |
+| Member | Work share | Individual review responsibilities | Review record |
 | --- | ---: | --- | --- |
 | WANG Ziqi | 25% | Review the engineering and academic literature, problem formulation and experimental design. | [Individual checklist](reproduction/review/ziqi-wang.md) |
 | LI Maoyuan | 25% | Review the memory interface, experiment pipeline and cost-sensitive policy. | [Individual checklist](reproduction/review/maoyuan-li.md) |

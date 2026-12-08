@@ -1,6 +1,6 @@
 # LI Maoyuan — individual review
 
-This checklist covers a 25% share of the planned workload. Review and approval are pending.
+This checklist covers a 25% share of the assigned workload. Review and approval are pending.
 
 - [ ] Trace the arithmetic-only and query-enabled tool permissions through the methods and the deterministic scoring evidence.
 - [ ] Check that S+ standalone cost charges the summary in full and that the repeated-use crossover is analytical.

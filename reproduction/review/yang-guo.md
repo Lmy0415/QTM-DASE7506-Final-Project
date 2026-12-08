@@ -1,6 +1,6 @@
 # GUO Yang — individual review
 
-This checklist covers a 25% share of the planned workload. Review and approval are pending.
+This checklist covers a 25% share of the assigned workload. Review and approval are pending.
 
 - [ ] Check the paired Flash 36K event counts, confidence interval and efficiency ratio against the frozen numerical results.
 - [ ] Review semantic and strict endpoints and the denominators for the ablations and matched Pro sample.

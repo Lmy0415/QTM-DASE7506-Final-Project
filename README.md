@@ -40,7 +40,7 @@ The post-hoc evidence audit found 41 large previews with no complete protected r
 | `results/` | Reviewed numerical evidence from the underlying formal runs |
 | `reproduction/` | Offline verification materials and member review checklists |
 | `DATA_LICENSES.md` | Source attribution and applicable data licenses |
-| `CONTRIBUTIONS.md`, `AI_DISCLOSURE.md` | Planned work packages, approval status and AI assistance |
+| `CONTRIBUTIONS.md`, `AI_DISCLOSURE.md` | Work distribution, approval status and AI assistance |
 
 From the repository root, use Python 3.12 with the NumPy version in `requirements.txt`. With that environment installed, the check runs entirely offline.
 
@@ -54,4 +54,4 @@ The verifier reads the graded outcomes, summary commitments and saved policy dec
 
 The three fixed domains, recurring templates and semi-synthetic exceptions limit generalization. The query interface combines access with exact computation. Local query execution and feature extraction fall outside provider token counts. The policy analysis is exploratory, and its intervals condition on the saved rollouts and decisions. The paper discusses the remaining limitations.
 
-The manuscript lists WANG Ziqi, LI Maoyuan, GUO Yang and JIANG Qiushi in that order. Its Author Contributions section allocates 25% of the planned workload to each member. The locally held course PDF and Overleaf package also include their student identifiers. Each member’s actual contributions and approval of the course submission are pending. See the [work allocation and individual checklists](CONTRIBUTIONS.md) and the [AI assistance disclosure](AI_DISCLOSURE.md).
+The manuscript lists WANG Ziqi, LI Maoyuan, GUO Yang and JIANG Qiushi in that order. Its Author Contributions section allocates a 25% share of the work to each member. The locally held course PDF and Overleaf package also include their student identifiers. Each member’s actual contributions and approval of the course submission are pending. See the [work allocation and individual checklists](CONTRIBUTIONS.md) and the [AI assistance disclosure](AI_DISCLOSURE.md).
