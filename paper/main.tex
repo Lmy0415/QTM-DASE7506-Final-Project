@@ -6,9 +6,14 @@
 \usepackage{graphicx}
 \usepackage{url}
 \usepackage{amsmath,amssymb,booktabs}
+\newcommand{\AuthorOne}{WANG Ziqi}
+\newcommand{\AuthorTwo}{LI Maoyuan}
+\newcommand{\AuthorThree}{GUO Yang}
+\newcommand{\AuthorFour}{JIANG Qiushi}
+\newcommand{\AuthorAffiliation}{The University of Hong Kong}
 \title{Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?}
-\author{\IEEEauthorblockN{Anonymous course-review copy}
-\IEEEauthorblockA{The University of Hong Kong}}
+\author{\IEEEauthorblockN{\AuthorOne, \AuthorTwo, \AuthorThree, and \AuthorFour}
+\IEEEauthorblockA{\AuthorAffiliation}}
 \begin{document}
 \maketitle
 
@@ -182,13 +187,12 @@ Provider tokens exclude local queries, snapshot creation, storage and feature ex
 Bounded queries improved accuracy even when the initial context already held all records. This interface combined retrieval with filtering and computation. At the largest load the handle saved tokens over the queryable preview but failed the prespecified accuracy noninferiority criterion. A correct tool result could still precede a wrong final answer. For the exploratory selector, the strongest gain over load-only selection coincided with unstable training choices near a utility tie. Its comparison with the fixed preview at that penalty was inconclusive. These findings tie the observed trade-offs to the tested interfaces, workload and cost assigned to tokens.
 
 \section*{Author Contributions}
-The proposed authors will confirm their individual contributions and approve the manuscript before course submission.
+The group allocated 25\% of the planned workload to each member. WANG Ziqi is responsible for the literature and study-design review. LI Maoyuan covers the memory interface, experimental pipeline and cost-sensitive policy methods. GUO Yang covers statistical comparisons, ablations and policy evaluation. JIANG Qiushi covers evidence and failure-case audits, reproducibility checks and figures. All four share responsibility for interpreting the results and reviewing the full manuscript.
 
 \section*{AI Assistance Disclosure}
 Gemini and ChatGPT assisted with research planning and protocol review. ChatGPT and Claude contributed to diagnostic review and interpretation. Codex assisted with implementation, verification, analysis and manuscript preparation. The student authors are responsible for reviewing the evidence and the final submission.
 
 
-\IEEEtriggeratref{2}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

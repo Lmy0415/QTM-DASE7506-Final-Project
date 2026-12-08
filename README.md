@@ -48,10 +48,10 @@ From the repository root, use Python 3.12 with the NumPy version in `requirement
 python -B reproduction/verify.py
 ```
 
-The verifier reads the graded outcomes, summary commitments and saved policy decisions. It recomputes the reported pairwise statistics. Full replay from raw responses requires the private research archive. The local full-replay results are documented in [FROZEN_VERIFICATION.md](reproduction/FROZEN_VERIFICATION.md). The checked-in paper uses anonymous review metadata. The separate four-author course PDF and Overleaf package are held locally pending confirmation.
+The verifier reads the graded outcomes, summary commitments and saved policy decisions. It recomputes the reported pairwise statistics. Full replay from raw responses requires the private research archive. The local full-replay results are documented in [FROZEN_VERIFICATION.md](reproduction/FROZEN_VERIFICATION.md).
 
 ## Limits and approval
 
 The three fixed domains, recurring templates and semi-synthetic exceptions limit generalization. The query interface combines access with exact computation. Local query execution and feature extraction fall outside provider token counts. The policy analysis is exploratory, and its intervals condition on the saved rollouts and decisions. The paper discusses the remaining limitations.
 
-The proposed four authors will confirm their own work, registered names and final manuscript. Their individual checklists are linked in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). The course submission requires the group's final approval. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+The manuscript lists WANG Ziqi, LI Maoyuan, GUO Yang and JIANG Qiushi in that order. Its Author Contributions section allocates 25% of the planned workload to each member. The locally held course PDF and Overleaf package also include their student identifiers. Each member’s actual contributions and approval of the course submission are pending. See the [work allocation and individual checklists](CONTRIBUTIONS.md) and the [AI assistance disclosure](AI_DISCLOSURE.md).

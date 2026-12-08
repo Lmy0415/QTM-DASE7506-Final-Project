@@ -1,6 +1,6 @@
-# Ziqi Wang — individual review
+# WANG Ziqi — individual review
 
-Status: pending. Complete this record after carrying out the work.
+This checklist covers a 25% share of the planned workload. Review and approval are pending.
 
 - [ ] Check one academic and one engineering citation against the claims in Sections I and II. Record the source and sentence checked.
 - [ ] Check that the design is described as a three-by-two factorial plus H. Explain why the seven interfaces do not identify the effect of retrieval alone.

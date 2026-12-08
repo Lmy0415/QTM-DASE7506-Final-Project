@@ -1,6 +1,6 @@
-# Qiushi Jiang — individual review
+# JIANG Qiushi — individual review
 
-Status: pending. Complete this record after carrying out the work.
+This checklist covers a 25% share of the planned workload. Review and approval are pending.
 
 - [ ] Verify the 41 zero-coverage cases and their matched T0/T+ outcomes. State what row coverage can and cannot establish.
 - [ ] Read at least one discordant trace account and distinguish certified evidence from terminal formatting or answer integration.
