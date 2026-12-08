@@ -1,3 +1,3 @@
 # AI assistance
 
-Gemini and ChatGPT assisted with research planning and protocol review. ChatGPT and Claude contributed to diagnostic review and interpretation. Codex assisted with implementation, verification, analysis and manuscript preparation. For the course handoff, Codex also prepared the review materials and packaged the frozen evidence. The student authors are responsible for checking the evidence and approving the manuscript they submit.
+We used Gemini and ChatGPT to assist with research planning and protocol review, ChatGPT and Claude for diagnostic analysis and interpretation, and Codex for implementation, verification, data analysis, and manuscript preparation. We take responsibility for the research decisions, the accuracy of the reported results, and the final manuscript.

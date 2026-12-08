@@ -1,12 +1,12 @@
 # Author contributions
 
-Ziqi Wang, Maoyuan Li, Yang Guo and Qiushi Jiang contributed equally. All four share responsibility for interpreting the findings and reviewing the manuscript.
+The four of us contributed equally to this study. We jointly interpreted the results and reviewed the full manuscript.
 
-| Author | Share | Responsibilities |
-| --- | ---: | --- |
-| Ziqi Wang | 25% | Literature, problem formulation and review of the study design |
-| Maoyuan Li | 25% | Queryable-memory methods, experimental pipeline and cost-sensitive observation policy |
-| Yang Guo | 25% | Statistical comparisons, ablations and policy evaluation |
-| Qiushi Jiang | 25% | Evidence coverage, failure diagnosis, reproducibility and visualization |
+| Author | Share | Scientific responsibilities |
+|---|---:|---|
+| Ziqi Wang | 25% | Literature review, problem formulation and experimental design review |
+| Maoyuan Li | 25% | The agent harness, query interfaces, experimental pipeline and cost-sensitive policy |
+| Yang Guo | 25% | Evaluation, statistical inference, ablation analysis and policy evaluation |
+| Qiushi Jiang | 25% | Evidence coverage, failure diagnostics, reproducibility checks and visualization |
 
-The study distinguishes the completed original experiments from the subsequent matched interface and preview-budget experiments. The authors share responsibility for interpreting the limits of that extension. The repository's packaging commits record automated delivery work. The PI confirmed the authorship and equal division. Individual review checklists are worksheets and do not serve as signatures or historical activity logs.
+The individual worksheets in [reproduction/review](reproduction/review/) identify evidence that each author can check in the original study and the follow-up.

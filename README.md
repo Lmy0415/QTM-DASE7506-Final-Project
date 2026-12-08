@@ -1,6 +1,6 @@
-# Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?
+# Tool Output Representation and Query Access in LLM Agents
 
-Course repository for DASE7506 Advanced Machine Learning Methods, The University of Hong Kong. Scientific source: tag `qtm-final-3.2`, commit `557538dd45c7f642252177e986e1e2463c793635`. This repository has its own Git history and provides the course paper, archived evidence and credential-free reproduction commands.
+We study how much of a structured tool output an LLM agent should see immediately when it can query the original records later. This repository accompanies our DASE7506 paper at The University of Hong Kong. [Paper PDF](paper/QTM_Review.pdf) · [Overleaf source](paper/overleaf_submission.zip)
 
 ## Motivation and questions
 
@@ -17,13 +17,15 @@ The main comparison crosses three initial representations with two access settin
 | Cached model summary | S0 | S+ |
 | Handles, schemas and examples | — | H |
 
-Sixty integer-answer tasks cover aviation, baseball and food composition. They require a single-table filter, a cross-table join or reconciliation of exceptions. The three sizes (2K, 12K and 36K proxy tokens) preserve the question, necessary records and answer. The main Flash comparison has 1,260 trajectories. Question-timing and mechanism comparisons add 450 Flash trajectories. A matched 30-family comparison adds 450 Pro trajectories. Together they yield 2,160 formal trajectories and 270 shared summaries. The primary endpoint is semantic exact match. Strict exact match additionally requires the answer object to stand alone. Standalone end-to-end token cost charges each summary arm its full preparation cost.
+We constructed 60 independent task families covering aviation, baseball and food composition. They require a single-table filter, a cross-table join or reconciliation of exceptions. The three sizes (2K, 12K and 36K proxy tokens) preserve the question, necessary records and answer. The main Flash comparison has 1,260 trajectories. Question-timing and mechanism comparisons add 450 Flash trajectories. A matched 30-family comparison adds 450 Pro trajectories. These original experiments yielded 2,160 formal trajectories on 180 nested snapshots and 270 shared summaries. We subsequently specified and ran 360 additional matched trajectories on the same 30 diagnostic families (120 capability comparisons, 150 preview-budget runs and 90 aggregation ablations). In total we recorded 2,520 trajectories. The primary endpoint is semantic exact match. Strict exact match additionally requires the answer object to stand alone. Standalone end-to-end token cost charges each summary arm its full preparation cost.
 
 ## Findings
 
 At 36K on Flash, enabling the query tools raised raw-input accuracy from 40/60 to 58/60, preview accuracy from 1/60 to 58/60 and summary accuracy from 2/60 to 53/60. H used 22.5% fewer tokens than T+ and solved 53/60 versus 58/60. The paired difference was −8.33 percentage points (95% interval −16.67 to 0.00). H met the efficiency criterion and missed the prespecified five-point accuracy noninferiority criterion. Four of its five net losses came from exception tasks.
 
 At 12K on the matched 30-family sample, giving the summarizer the downstream question increased S0 successes from 1 to 21. With store access, S+ successes changed from 29 to 26. Both the access setting and the timing of the question matter when interpreting these comparisons.
+
+In the follow-up at 2K, adding schema inspection and pagination to arithmetic raised semantic success from 8/30 to 29/30. Adding filtering then reduced mean end-to-end tokens from 11,040 to 7,412, with 29/30 correct in both conditions. Strict success counts were 5, 14, 25 and 24 out of 30 along the four-step capability ladder. At 36K, metadata alone and previews capped at 300, 600, 1,200 and 2,400 proxy tokens gave 29, 27, 30, 28 and 29 successes out of 30. These results describe the tested ordering and preview rule. [Paired contrasts](results/extension/contrasts.csv)
 
 ## Offline policy and diagnostics
 
@@ -41,11 +43,14 @@ python3.11 -m venv .venv
 python -m pip install -r requirements.txt
 python reproduce.py quick --output reproduced/quick
 python reproduce.py full --output reproduced/full
+python reproduction/extension/verify.py
 ```
 
-Quick re-renders the 270 cached summaries, scores the final answer strings in all 2,160 trajectories, reconciles standalone provider tokens across recorded turns, recomputes the paired comparisons and both manuscript tables. Full also restores all 180 snapshots, compares independent SQL and Python truth, refits the fixed logistic and ridge models in a separate temporary directory, compares 7,560 decisions with their frozen counterparts, recomputes the D1 analyses, regenerates four vector figures and runs tool and scorer tests. Each command returns exit code 0 on success and writes `receipt.json`. An exception or integrity mismatch returns a nonzero exit code. The output directory contains per-step diagnostics. [Quick receipt](reproduction/receipts/quick.json) · [Full receipt](reproduction/receipts/full.json)
+**Full is the complete credential-free scientific replay, including the follow-up.** Quick checks the original core study: it renders the 270 cached summaries, grades 2,160 terminal answers, reconciles provider tokens, and reproduces the original paired statistics and both tables. Full also verifies independent SQL and Python answers for all 180 snapshots, refits the fixed policy for comparison with 7,560 saved decisions, reproduces the evidence diagnostics, and runs the engineering checks. It reconstructs all 360 follow-up scores, 12 condition summaries and 24 paired contrasts. The five regenerated figures cover the main comparison, question timing, dependency and model comparisons, policy selection, and preview-budget response. Each replay writes a machine-readable `receipt.json` and exits nonzero on failure. The third command independently checks follow-up reference paths and preview nesting at 2K and 36K. [Quick receipt](reproduction/receipts/quick.json) · [Full receipt](reproduction/receipts/full.json)
 
 On one clean Apple Silicon checkout with CPython 3.11.2, Quick took 1.52 seconds and Full took 15.51 seconds. The reported peak process memory was 108 MiB and 216 MiB respectively. The installed environment occupied 391 MiB and the Git checkout 14.9 MiB. Temporary replay files require additional space. [Measured resources](reproduction/receipts/macos.json)
+
+We provide the [Ubuntu workflow definition](reproduction/ci/ubuntu-offline.yml). Its Quick, Full and feasibility steps each produce a machine-readable receipt. Published macOS measurements above describe the measured host.
 
 Expected results include 41,492,423 standalone tokens, 51 formal summary cells, 135 contrast rows, and 140 policy interval rows. At 36K the matched zero-complete-row subset yields T+ 41/41 and T0 1/41. The subsequent Flash study completed 360 new trajectories on the same 30 diagnostic families. It measures four tool-capability settings at 2K, five fixed preview budgets at 36K, and two representation-specific aggregation contrasts. Full replay also rescores these 360 outcomes and regenerates their response curve and interval tables. [Follow-up results and comparisons](results/extension/contrasts.csv)
 
@@ -53,7 +58,16 @@ The article and compiled vector graphics are in `paper/`. The frozen snapshot an
 
 **Data acquisition.** The default replay already includes the frozen snapshots from OurAirports, Lahman baseball and USDA FoodData Central. To fetch the pinned upstream source releases separately, run `python reproduction/fetch_sources.py --output sources-local` while online. The downloader checks their recorded digests. [Data sources, modifications and redistribution notices](DATA_LICENSES.md)
 
-**Fresh execution.** DeepSeek hosts the Flash and Pro models. There is no downloadable model checkpoint. To run the recorded queue against the current service on a POSIX host, set your own `DEEPSEEK_API_KEY` and run `python fresh.py --execute --budget-usd 2.00 --output fresh-run`. The amount is an example hard cap; a complete schedule can cost more. Repeating the command uses the same journal and does not regenerate saved jobs. Provider versions, sampling and prices can change. To test wiring without credentials or charges use `python fresh.py --dry-run --budget-usd 0.01 --max-jobs 182 --output mock-run`. Mock responses are for software testing only.
+**Optional fresh generation.** To exercise the follow-up runner, choose one of these commands. The first dispatches one mock job without credentials. The second requires your own DeepSeek API key in `DEEPSEEK_API_KEY` and explicitly authorizes paid calls.
+
+```sh
+python fresh_extension.py --dry-run --budget-usd 0.01 --max-jobs 1 --output mock-followup
+python fresh_extension.py --execute --budget-usd 2.00 --output fresh-followup
+```
+
+USD 2.00 is an example hard cap and may cover only part of the queue. The original study has a separate optional entry point, `python fresh.py --execute --budget-usd 2.00 --output fresh-run`. These commands use current provider-hosted models, whose versions and stochastic outputs can differ from the recorded runs. [Follow-up specification and feasibility](reproduction/extension/README.md)
+
+**Cost accounting.** We use standalone end-to-end provider tokens as the primary efficiency metric. At the applicable rates, original formal usage was about USD 4.46. The original ledger, including preflight and development regressions, valued confirmed usage at USD 4.794308344. Follow-up usage added USD 0.628052748. Together these two ledgers give USD 5.422361092 confirmed, USD 0.129813900 unresolved and USD 5.552174992 as the accounting upper bound. The earlier feasibility pilot has its own ledger (USD 0.384410004) and falls outside these totals. These usage valuations do not establish a final invoice and exclude local computation, storage, human labor and AI-assistant subscriptions. We publish aggregate figures and keep account records private.
 
 **Optional typesetting.** Unzip `paper/overleaf_submission.zip` and run `tectonic main.tex`, or run pdfLaTeX, BibTeX and two more pdfLaTeX passes on `main`. The PDF is already included. Numerical reproduction uses Matplotlib’s non-interactive backend and bundled fonts.
 
@@ -61,4 +75,4 @@ The article and compiled vector graphics are in `paper/`. The frozen snapshot an
 
 The three fixed domains, recurring templates and semi-synthetic exceptions limit generalization. The query interface combines access with exact computation. Local query execution and feature extraction fall outside provider token counts. The policy analysis is exploratory, and its intervals condition on the saved rollouts and decisions. The paper discusses the remaining limitations.
 
-Ziqi Wang, Maoyuan Li, Yang Guo and Qiushi Jiang confirmed equal collaboration. Their responsibilities and the assistance of Gemini, ChatGPT, Claude and Codex are documented in the manuscript, [contribution statement](CONTRIBUTIONS.md) and [AI disclosure](AI_DISCLOSURE.md).
+We contributed equally. Our roles and use of research tools are documented in [Author contributions](CONTRIBUTIONS.md) and [AI assistance](AI_DISCLOSURE.md). The original scientific archive is identified by `qtm-final-3.2` at `557538dd45c7f642252177e986e1e2463c793635`.

@@ -1,10 +1,13 @@
 name: Offline paper reproduction
-on: workflow_dispatch
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   replay:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +19,25 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python reproduce.py quick --output reproduced/quick
       - run: python reproduce.py full --output reproduced/full
+      - name: Verify follow-up feasibility and receipt contents
+        run: |
+          python reproduction/extension/verify.py > reproduced/feasibility.json
+          python - <<'PYTHON'
+          import json
+          from pathlib import Path
+          data = {key: json.loads((Path("reproduced") / file).read_text()) for key, file in
+                  [("quick", "quick/receipt.json"), ("full", "full/receipt.json"), ("feasible", "feasibility.json")]}
+          assert all(r["status"] == "PASS" and r["model_calls"] == 0 for r in data.values())
+          for key in ("quick", "full"):
+              assert data[key]["platform"] == "Linux"
+              assert data[key]["metrics"]["trajectories"] == 2160 and data[key]["metrics"]["summaries"] == 270
+          assert data["full"]["metrics"]["extension_trajectories"] == 360
+          assert data["full"]["metrics"]["refit_action_matches"] == 7560
+          PYTHON
       - uses: actions/upload-artifact@v4
         with:
           name: offline-receipts
-          path: reproduced/*/receipt.json
+          if-no-files-found: error
+          path: |
+            reproduced/*/receipt.json
+            reproduced/feasibility.json
