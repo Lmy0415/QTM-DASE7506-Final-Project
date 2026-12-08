@@ -1,0 +1,6510 @@
+{
+  "checks": {
+    "read_feasible": 30,
+    "noagg_feasible": 30,
+    "compat_1200": 60,
+    "rows_by_cap": {
+      "0": [
+        0,
+        0
+      ],
+      "300": [
+        2,
+        5
+      ],
+      "600": [
+        10,
+        17
+      ],
+      "1200": [
+        23,
+        39
+      ],
+      "2400": [
+        49,
+        83
+      ]
+    },
+    "nested_violations": 0
+  },
+  "instances": [
+    {
+      "instance": "B01-2K",
+      "metadata_tokens": 80,
+      "handle_rows": [
+        46
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b856eb282e3",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 827
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b856eb282e3",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 820
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b856eb282e3",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 273
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 2,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "ee0f47e1fa5cc8bec00d03b14faff68a11d806c78906f398f650414ba7665c0c",
+          "proxy_tokens": 80,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "36bb266482c8a9520769f3f5824a25223e59b221e31c720f4b289532d30a2a88",
+          "proxy_tokens": 300,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "4c51401f7c845f10035ef6571752ac1606b79240c64a7f08332ed65afc7d0106",
+          "proxy_tokens": 594,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "6b3d9b085c6092401f00ce25124b59e99c2f280c89697272b1bfbabe079a351c",
+          "proxy_tokens": 1177,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "e5def80042ea2c6d1dd700056cd825d93b3da807f370dcd8b208007c723ff1dc",
+          "proxy_tokens": 2003,
+          "rows": 46,
+          "counts": [
+            46
+          ],
+          "protected_records": 2,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B01-36K",
+      "metadata_tokens": 81,
+      "handle_rows": [
+        861
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "5f027bc6cb192fd81254e676ddc8e1bd46b0ad3737f7c5176d612054c45e9ac7",
+          "proxy_tokens": 81,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "6d26ec1be1cedafd00877584335bb35bd69815ec51baf4d3940bf0e13f254358",
+          "proxy_tokens": 264,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "a9eb67f30afaa8317c15ff3c905b11cedb428d775332be8851e06aae63e19983",
+          "proxy_tokens": 599,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "58a3d2661c1b2ec472782d414c9112cbf82e25ab0438d50d6f46f517bd711052",
+          "proxy_tokens": 1184,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "8a9a171f82f9404bfe7aa36824f82e02d26c45eeeff1b60b88ed6729a2a66e69",
+          "proxy_tokens": 2392,
+          "rows": 55,
+          "counts": [
+            55
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B02-2K",
+      "metadata_tokens": 78,
+      "handle_rows": [
+        47
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b882765fff01",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 821
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b882765fff01",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 832
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b882765fff01",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 303
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                7341,
+                10225
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 10225,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "56aa535d996a60f71b91a24ae2af02d0dad3ad1c7e10774ffb4714ec4049a786",
+          "proxy_tokens": 78,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "6699ff4d1b265626457044a3a7b905207fa3daf84602831381de282a36522b61",
+          "proxy_tokens": 285,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "b20a3b17e0bb4cd3b5d379eb5bff9d7fdaae0a6da576b003bcf968bbd769bd16",
+          "proxy_tokens": 575,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "290cb614ce1afef216265092aa4bf10e056b3d72cf57b6584b05b218981eedbd",
+          "proxy_tokens": 1166,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "6993b47c74f7e6fa90924e838340e675cb575e55ece5908a4a7c4eb8866aaf0e",
+          "proxy_tokens": 2039,
+          "rows": 47,
+          "counts": [
+            47
+          ],
+          "protected_records": 2,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B02-36K",
+      "metadata_tokens": 79,
+      "handle_rows": [
+        861
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "c3f7a60808ced7864d7b050bedd957db690ae18c136bda053771c9a8f8b7dadd",
+          "proxy_tokens": 79,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "1bd505087632ae0392084876fb24c70cb6a79976ac9d28ff4f876a7a79ca083b",
+          "proxy_tokens": 286,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "37ef0727795571e4a121648009210a587702156990c481f18dfe97361f4a4caf",
+          "proxy_tokens": 576,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "5cea07252b73c3fe589b5cb985d2057a36260b29bdb035cb4497cd0aeba58111",
+          "proxy_tokens": 1159,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "1d4c4989e80c5497274300f1cda6adb11e4cb3f3dc9c51392d8be07dad33233d",
+          "proxy_tokens": 2399,
+          "rows": 56,
+          "counts": [
+            56
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B05-2K",
+      "metadata_tokens": 79,
+      "handle_rows": [
+        46
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_0069bbba1d13",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 831
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_0069bbba1d13",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 844
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_0069bbba1d13",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 265
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 2,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "ef03bb12aefcf52ff6f6401d5317e8fb0fe537181fc0f1ac7caebee9e2cfc024",
+          "proxy_tokens": 79,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "06a904257117c83a457c9e1aa68e1851d690d4ee1c5d7b884f847815b218025e",
+          "proxy_tokens": 283,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "2784048d73f286bd97961c4649f87c399efa539d358d7f195c6998f94b69ef1c",
+          "proxy_tokens": 577,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "b8dce8f7491b2fb66912410c8568e53565e38ec47020c9579980a446ebaae301",
+          "proxy_tokens": 1169,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "9f9ad4b0e38abbe3490335757102c9d35d1976025d82438a8ed9d295d151670d",
+          "proxy_tokens": 2022,
+          "rows": 46,
+          "counts": [
+            46
+          ],
+          "protected_records": 2,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B05-36K",
+      "metadata_tokens": 79,
+      "handle_rows": [
+        860
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "8f35e656053f470bd8d3b06160319b37c2c3557442c0477a43fbabf371e341a4",
+          "proxy_tokens": 79,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "d178f9d291ad5ca6872f4c082841d3dc1e57c2c47eca84f964533ecb27752d7b",
+          "proxy_tokens": 286,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "6ace3789cc8c5d3ba01638678a98350df6e5e95f6ce0c48f336677949008ffa3",
+          "proxy_tokens": 576,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "1841a3732bd2a677b6763396b233cf65a24010f8b3c22b3d0f77525eca56321a",
+          "proxy_tokens": 1166,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "ac7139b63641ae855823cb6e04f76436e415bc18a4e6c78c14e85a182c3a623a",
+          "proxy_tokens": 2377,
+          "rows": 55,
+          "counts": [
+            55
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B06-2K",
+      "metadata_tokens": 79,
+      "handle_rows": [
+        47
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c601add5b03a",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 820
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c601add5b03a",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 817
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c601add5b03a",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 309
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                55,
+                35
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 55,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "de56c722097a5451b06fd29ec5027ed856ff40e8132959e633e02615db1cf46e",
+          "proxy_tokens": 79,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "d3e209279a39d7c590b25a05bb375877931b3c7f229de65c8b79cf083703573b",
+          "proxy_tokens": 294,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "a6584d300aea388d4b942a0cbc12303c0a2ba67a29eb9f57f5b526b4059249d8",
+          "proxy_tokens": 579,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "c9c9aa2e945f3bca8012e795391c3f56535e7ae2bc41f1a423d53ef48f9e915b",
+          "proxy_tokens": 1162,
+          "rows": 26,
+          "counts": [
+            26
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "7659902e12f036f3f9311c403c2cbcc96dabffd90a799ed327f5574a55041f66",
+          "proxy_tokens": 2030,
+          "rows": 47,
+          "counts": [
+            47
+          ],
+          "protected_records": 2,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B06-36K",
+      "metadata_tokens": 80,
+      "handle_rows": [
+        862
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "96f2c6344964f721766f3ea14b560122aed2f6fcb1e3e86273a59c5fe77be834",
+          "proxy_tokens": 80,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "71ac324ae52fd97b7fad4bdd7d78dc765d94185a3f897d30412a1a6335f46f0e",
+          "proxy_tokens": 285,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "286d6503ad710158baede839e31c09bfb21af3031fcb00d145ff890c48ef1450",
+          "proxy_tokens": 569,
+          "rows": 12,
+          "counts": [
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "33ca56911a22f8c063d1a1a737d03d2c7e8e66563b145dd5a1cab089e37dca1a",
+          "proxy_tokens": 1191,
+          "rows": 27,
+          "counts": [
+            27
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "cf9eabc94eacc933c12ee6cb6498061ecf5c2b56b3ccb6afea7db875f52883a1",
+          "proxy_tokens": 2376,
+          "rows": 55,
+          "counts": [
+            55
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B08-2K",
+      "metadata_tokens": 200,
+      "handle_rows": [
+        21,
+        21,
+        4
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_2a55c91f4966",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 819
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_2a55c91f4966",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 67
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_4f9b05cbc541",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 833
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_4f9b05cbc541",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 65
+          },
+          {
+            "round": 3,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_db9898f6924e",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 130
+          },
+          {
+            "round": 4,
+            "tool": "calculate",
+            "args": {
+              "op": "min",
+              "numbers": [
+                2000,
+                2150
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 4,
+        "requests": 5,
+        "value": 2000,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "3a6b2f8be5bede29b5390b710c9fa6c6f135d6e40fb1ff354f854bd939b29df7",
+          "proxy_tokens": 200,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "eb3ca140388d7bbec39d511a3e010f6fa5d9b562f7bfa73520bf157e1bc0f854",
+          "proxy_tokens": 287,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "27a525497504113a1974146f3b504dd7f6e80dee958ba494fd4cf3e956a3c60a",
+          "proxy_tokens": 595,
+          "rows": 11,
+          "counts": [
+            3,
+            4,
+            4
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "d4a7e0e67c66e643da13241254f8f92faef06480eea6769f1919f1b8e9dc9a46",
+          "proxy_tokens": 1186,
+          "rows": 25,
+          "counts": [
+            11,
+            10,
+            4
+          ],
+          "protected_records": 3,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "130f00d5e1d294e3703f5171d7064bed417b4fcddcabc27c83e9ebe0844580b2",
+          "proxy_tokens": 2054,
+          "rows": 46,
+          "counts": [
+            21,
+            21,
+            4
+          ],
+          "protected_records": 5,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B08-36K",
+      "metadata_tokens": 200,
+      "handle_rows": [
+        417,
+        416,
+        35
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "f4c86a9e9be1cf44386dcebdf430ff8ee4954d6a0ff8e07aad442e6c369f6de2",
+          "proxy_tokens": 200,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "80c7c042b3851b4cada648fbb5b3c58a21f6e775399c764ac13a441518e295b7",
+          "proxy_tokens": 285,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "425c0a13595deeb9c1bf9c66a151c1de67736c538b40ed14b9a44ba3b8f53410",
+          "proxy_tokens": 578,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "970f8bd47acf718ac9692e3141fbc1d6743831be1b73b85faee0cd0fe4c375ee",
+          "proxy_tokens": 1190,
+          "rows": 29,
+          "counts": [
+            8,
+            8,
+            13
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "be6992c18695c6aef626dfa3f93a0fb569a66858a44be6096019cefa6a02d4e9",
+          "proxy_tokens": 2377,
+          "rows": 65,
+          "counts": [
+            18,
+            17,
+            30
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B10-2K",
+      "metadata_tokens": 196,
+      "handle_rows": [
+        21,
+        21,
+        4
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_007c6e2db945",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 823
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_007c6e2db945",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 73
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_bf0774c09646",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 822
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_bf0774c09646",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 68
+          },
+          {
+            "round": 3,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_151fb462370a",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 120
+          },
+          {
+            "round": 4,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                9875,
+                4415
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 4,
+        "requests": 5,
+        "value": 14290,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "9191174fc2b56d09cf84a3abc1dacb3e70d40404cbd345bdb11a81f169ae4d79",
+          "proxy_tokens": 196,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "f94007b5f525de835bccbe9a4eda87e7b1a9f1be7dd12f7aa3902b4f0599944d",
+          "proxy_tokens": 279,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "1bf3d9892d84ad8128d7c6ed338e28d8751cc7b6dba7e3862f67a9f839c23fe8",
+          "proxy_tokens": 594,
+          "rows": 11,
+          "counts": [
+            4,
+            3,
+            4
+          ],
+          "protected_records": 2,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "91b2a909e17546d9708f134b2b71f39d6978973c63184827c20df6bbbfe897de",
+          "proxy_tokens": 1177,
+          "rows": 25,
+          "counts": [
+            11,
+            10,
+            4
+          ],
+          "protected_records": 4,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "775c3996b4db57519fc50a29a907f5accf4b96afd30dde8e41a36e2c822f6c0b",
+          "proxy_tokens": 2042,
+          "rows": 46,
+          "counts": [
+            21,
+            21,
+            4
+          ],
+          "protected_records": 5,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B10-36K",
+      "metadata_tokens": 196,
+      "handle_rows": [
+        418,
+        416,
+        35
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "09393c2c1ea8b3fd846cf5b8f64d812b4dff88e077adec8a4d3b8368ae14dff8",
+          "proxy_tokens": 196,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "37cf2c9c5e9e2822a150ac589b4621728e4457342b26edb4b7799fd157c706b8",
+          "proxy_tokens": 282,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "2d7c6747630771428110b4e30f08a082f45e45e34093cb4ab14bbf66beffbe04",
+          "proxy_tokens": 582,
+          "rows": 12,
+          "counts": [
+            3,
+            3,
+            6
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "60b6162e69b8f2785d04011d2ce854df7b913dc528c2fe59b67767e6a9d72f5c",
+          "proxy_tokens": 1195,
+          "rows": 30,
+          "counts": [
+            8,
+            8,
+            14
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "f5188827a5319ff0366b7e25d057f3087b6a6b970e109a136a07ba754d2fa573",
+          "proxy_tokens": 2400,
+          "rows": 65,
+          "counts": [
+            17,
+            18,
+            30
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B13-2K",
+      "metadata_tokens": 148,
+      "handle_rows": [
+        23,
+        22
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_49f07d77a926",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 816
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_49f07d77a926",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 145
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_22a93c0d9b7e",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 842
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_22a93c0d9b7e",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 107
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "min",
+              "numbers": [
+                8202,
+                3281
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 3281,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "3659dd8ecc23af03a474377e47031ce894b1d8188d6561e31f79613e0bda320d",
+          "proxy_tokens": 148,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "a38240a77824e8cad2be7d50cc6e4c7aa0d6ce26733e4804ba1c075cdff4432e",
+          "proxy_tokens": 275,
+          "rows": 3,
+          "counts": [
+            2,
+            1
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "77cfa2966c8fa06b724612637ecd66c9c2adeb4c2d2a914bc8d7deac8a47e4a0",
+          "proxy_tokens": 567,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "800c5874eef895df07f8bf07d70dfaffee1fd1d1e3f3b9dad8982404bbb9d2ae",
+          "proxy_tokens": 1197,
+          "rows": 25,
+          "counts": [
+            13,
+            12
+          ],
+          "protected_records": 2,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "6125a202ec4e6a8ff5279529ef890d22f526569b3ffaf11b54649e180e779d47",
+          "proxy_tokens": 2028,
+          "rows": 45,
+          "counts": [
+            23,
+            22
+          ],
+          "protected_records": 3,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B13-36K",
+      "metadata_tokens": 148,
+      "handle_rows": [
+        429,
+        425
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "6d44d85981467d5825460b722cb0aa24612407e456044448256e8af34c336f75",
+          "proxy_tokens": 148,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "aa0cd11a458f7a32357bde9a6f155b01678cce27e8ab481f8db5594a2cfd4119",
+          "proxy_tokens": 274,
+          "rows": 3,
+          "counts": [
+            2,
+            1
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "08e8ba33c4c08eda9d2127e895fab89f078fe81a22fbd5765d236ae12677bb3d",
+          "proxy_tokens": 568,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "495d11d0e801038a43ad998b27c201b769247acab4a0edfffda7f970388f4f55",
+          "proxy_tokens": 1186,
+          "rows": 25,
+          "counts": [
+            13,
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "79aa2729e10f251b8871dea3eb2de3aef294a6bc5e12876e92d5b5d85a56bfb4",
+          "proxy_tokens": 2387,
+          "rows": 54,
+          "counts": [
+            27,
+            27
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B14-2K",
+      "metadata_tokens": 138,
+      "handle_rows": [
+        38,
+        16
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_de6c1b92c79b",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 822
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_de6c1b92c79b",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 744
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_a12a66aedecd",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 317
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                3346,
+                2854,
+                1575
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 7775,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "b6f21e98c7d5f29e0de82b4958df82a5b512b10fd0540bbe38059a6e4d045c31",
+          "proxy_tokens": 138,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 9,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "f6d833ebda05a8e6371124198d0ae0c339b5761a6906d36ea321a4ce1e29a578",
+          "proxy_tokens": 283,
+          "rows": 5,
+          "counts": [
+            2,
+            3
+          ],
+          "protected_records": 1,
+          "required_records": 9,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "5c0a8612c5591d119ede008a3a3ebe5fbe73f7823ff6de685095b15f74345c8a",
+          "proxy_tokens": 591,
+          "rows": 17,
+          "counts": [
+            5,
+            12
+          ],
+          "protected_records": 5,
+          "required_records": 9,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "80744483951a390c42d0201e8d2c03c788f7ae364c3099889dc76354f887f6a5",
+          "proxy_tokens": 1170,
+          "rows": 33,
+          "counts": [
+            17,
+            16
+          ],
+          "protected_records": 7,
+          "required_records": 9,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "c2e2c65d5f7d6e67a8af490669b818a08e94282cea1aadee29701db97421ccdf",
+          "proxy_tokens": 2036,
+          "rows": 54,
+          "counts": [
+            38,
+            16
+          ],
+          "protected_records": 9,
+          "required_records": 9,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B14-36K",
+      "metadata_tokens": 138,
+      "handle_rows": [
+        801,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "1b912944f92518647cea6f39adb67e334f2d5a4e799e9c00ba95f9e1ca0089c1",
+          "proxy_tokens": 138,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 9,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "b89fb7176dfebcd241f896c46017e4a60ace2810e5b0d680ab53c040c3efff3c",
+          "proxy_tokens": 283,
+          "rows": 5,
+          "counts": [
+            2,
+            3
+          ],
+          "protected_records": 0,
+          "required_records": 9,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "f0a60474e5ca683580ed9c295a7fce6d8f2e91e0e59131dbfa0c720b3ac9e18f",
+          "proxy_tokens": 588,
+          "rows": 17,
+          "counts": [
+            5,
+            12
+          ],
+          "protected_records": 1,
+          "required_records": 9,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "9a7dafc17957fb2d566593d696a49093cecff40336a91268133abb8219a156e0",
+          "proxy_tokens": 1185,
+          "rows": 38,
+          "counts": [
+            13,
+            25
+          ],
+          "protected_records": 1,
+          "required_records": 9,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "9a986fd116eb99432df178f02736b2346746cc62e3678d6c6fa79f9650cfac55",
+          "proxy_tokens": 2399,
+          "rows": 83,
+          "counts": [
+            27,
+            56
+          ],
+          "protected_records": 3,
+          "required_records": 9,
+          "protected_revision_records": 3,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B15-2K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        21,
+        18,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_026e26190817",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 815
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_026e26190817",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 66
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_1a45c64b7060",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 759
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_7457a6fafba9",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 209
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                20,
+                20,
+                20
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 20,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "0d8f7f089f8e4194d513c77b30f616d53d84896549b57c17685c6bb1887b040e",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "1380477db76ad5f1361a0a9b411c92ad85da651112a0230f262dbed625cd48bd",
+          "proxy_tokens": 286,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "cd66d8179013c4cb7673729ed7d2649adf72fa770b213264c82dfc9a9b7fcd84",
+          "proxy_tokens": 599,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 4,
+          "required_records": 10,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "a8cb1cc9952c2f20cd7d54560400d5d57bc5d0d17fe526286080769aec8b67b7",
+          "proxy_tokens": 1200,
+          "rows": 29,
+          "counts": [
+            10,
+            9,
+            10
+          ],
+          "protected_records": 6,
+          "required_records": 10,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "db228d649df160bf77767958c2d31a5c7cc19c347e9b25548fcbda6df0c39851",
+          "proxy_tokens": 2025,
+          "rows": 49,
+          "counts": [
+            21,
+            18,
+            10
+          ],
+          "protected_records": 10,
+          "required_records": 10,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B15-36K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        400,
+        395,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "169d7ea109c8b843af7bc58d51b65f5dc9f990424b5062628d9a8930ec23373a",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "9f6ced49c3d075193299f793502653400a6674abc823140594a2a5e9e7ef14e8",
+          "proxy_tokens": 288,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "f49a150b4fb1270949514bf46fb1dbd26c632a9fd967faa505573b3a1ed662b8",
+          "proxy_tokens": 584,
+          "rows": 12,
+          "counts": [
+            3,
+            3,
+            6
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "000e5a96990cba02af84641ea083c32e8b02d6fad293411bce64c59a54436c41",
+          "proxy_tokens": 1183,
+          "rows": 31,
+          "counts": [
+            8,
+            8,
+            15
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "21886d4863adfe374d194c33b9c56902738ef5e4ee8f1f8e1969ae488f59ac4d",
+          "proxy_tokens": 2391,
+          "rows": 71,
+          "counts": [
+            17,
+            17,
+            37
+          ],
+          "protected_records": 2,
+          "required_records": 10,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B16-2K",
+      "metadata_tokens": 149,
+      "handle_rows": [
+        35,
+        16
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_f3b2f78b1db8",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 830
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_f3b2f78b1db8",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 618
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_f01146f6d6bc",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 417
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "min",
+              "numbers": [
+                2133,
+                5676,
+                2125,
+                1690
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 1690,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "ccc36c4c138fa62d22aa190265dc61bf2bdcdfef5df7660780f43b34cddccfc3",
+          "proxy_tokens": 149,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "04a2e0b481693d8cbb43329bf709cf7afd6fa29d6eedd4bd8a1359259a5787a6",
+          "proxy_tokens": 282,
+          "rows": 4,
+          "counts": [
+            2,
+            2
+          ],
+          "protected_records": 1,
+          "required_records": 11,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "d8bd3a0ff82b490125012cf6a1e93962a89fd1276503dc68e09eb688b627b5fd",
+          "proxy_tokens": 592,
+          "rows": 14,
+          "counts": [
+            5,
+            9
+          ],
+          "protected_records": 4,
+          "required_records": 11,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "1a0639fbf3aba9c18309ba32a0d45dfc96909a64a6d86e2d424bbe7e43e519fc",
+          "proxy_tokens": 1186,
+          "rows": 31,
+          "counts": [
+            15,
+            16
+          ],
+          "protected_records": 7,
+          "required_records": 11,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "7b309726f9e35ef072a45653009ea6a8630a34f8fe4b99a9fbc3088121ba1d29",
+          "proxy_tokens": 2022,
+          "rows": 51,
+          "counts": [
+            35,
+            16
+          ],
+          "protected_records": 11,
+          "required_records": 11,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B16-36K",
+      "metadata_tokens": 149,
+      "handle_rows": [
+        784,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "75f6b07c1d5ffb2f0d1c6b84712b98653a586474fd841f499bb3af900a1f3411",
+          "proxy_tokens": 149,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "d0a85ef9fd9320462b77bddd9422caee12998166f3af60b16c3e7037bcf9b4db",
+          "proxy_tokens": 285,
+          "rows": 4,
+          "counts": [
+            2,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "71387dcbbbc9872e8498e3d1c9313f05d8755c5d187af169b8d2761feb45f456",
+          "proxy_tokens": 594,
+          "rows": 14,
+          "counts": [
+            5,
+            9
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "03738d80c0a11b105c40adf5c45441221360ab3baa05fa01bbf073e66b83c312",
+          "proxy_tokens": 1182,
+          "rows": 32,
+          "counts": [
+            13,
+            19
+          ],
+          "protected_records": 1,
+          "required_records": 11,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "b24b513fd0542f277aee40950aa148fe8e7e041b50e3f42e864720b28ea6da36",
+          "proxy_tokens": 2395,
+          "rows": 70,
+          "counts": [
+            27,
+            43
+          ],
+          "protected_records": 3,
+          "required_records": 11,
+          "protected_revision_records": 3,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B23-2K",
+      "metadata_tokens": 78,
+      "handle_rows": [
+        44
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_002458a4df00",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 872
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_002458a4df00",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 874
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_002458a4df00",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 197
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                11,
+                24,
+                16,
+                6,
+                45
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 102,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "0290c4ea9fc695ab2599a67ac877560757ea049f2b27438a6b5d424ce70b8065",
+          "proxy_tokens": 78,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "0045dff2775decc4b16ed235731d3f6ff9011cd8be5531948e93ce1ceb80fba0",
+          "proxy_tokens": 298,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "5d8cd006808abed31a8587ae7126c6bb0938a8e0ea27b69e1a67180578f44fa0",
+          "proxy_tokens": 568,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "24ad3f237c0a2660e296bc270e7aa3c71a27d5bf93cc4f3c46b2195ec7068751",
+          "proxy_tokens": 1187,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 3,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "f7dfd27381025413b911d7851aa482e16d1cb5422a6bf9297068ee97f6bf77f1",
+          "proxy_tokens": 2020,
+          "rows": 44,
+          "counts": [
+            44
+          ],
+          "protected_records": 5,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B23-36K",
+      "metadata_tokens": 78,
+      "handle_rows": [
+        808
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "9b55a8efb14a327c8fcdb6a26661988f206359e0fa4db771e94d3f36513ead79",
+          "proxy_tokens": 78,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "79fa5ab9216473f2446fac79eb5005af84739a1ada77685c1e8b035f41db9566",
+          "proxy_tokens": 257,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "7f1ea8c2d1fbc3bd764b16c9dbdae9bf31613c1a95630f304cc252370098b9c0",
+          "proxy_tokens": 567,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "93e092019c7c2992db84c4d5e5e4a12dc96601f2488cf580ea1e87657bcde7c8",
+          "proxy_tokens": 1183,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "d96c7f278b725436aa7e996fe6cff2735d3151b70244133bb9f4fbc28fa566a2",
+          "proxy_tokens": 2387,
+          "rows": 52,
+          "counts": [
+            52
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B25-2K",
+      "metadata_tokens": 77,
+      "handle_rows": [
+        44
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_edea39022ccf",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 884
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_edea39022ccf",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 881
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_edea39022ccf",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 196
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 6,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "278ebbaf4ec00a31d23fc65f67abce7296a8e34bdc0376167868a284fb9b66ab",
+          "proxy_tokens": 77,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "5d589d93688e618c00959852f3df62dae9ce95d7cfcee81f7150607a0c50498d",
+          "proxy_tokens": 295,
+          "rows": 5,
+          "counts": [
+            5
+          ],
+          "protected_records": 1,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "8f0be1847ed70928fa29f59ce48e7b919561e5da9c36f365fd85b962d95a7426",
+          "proxy_tokens": 564,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 2,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "fbb0627ffa96fc5fcd6d7da4fdbac5420a8e85b3162fa05926667d06c6bc256d",
+          "proxy_tokens": 1187,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 4,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "2ec0eb54661eb07d832a841cc9175677beaf2725206fb3590d337e26aa3069ac",
+          "proxy_tokens": 2037,
+          "rows": 44,
+          "counts": [
+            44
+          ],
+          "protected_records": 6,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B25-36K",
+      "metadata_tokens": 77,
+      "handle_rows": [
+        806
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "222df6eb428cb04d7160e0e70877f82b017438cd75e6f6361baf98dbf3f89014",
+          "proxy_tokens": 77,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "bb7c1fce794239291396d77409569abf78af3be888ec1256efc622bc4d66c039",
+          "proxy_tokens": 256,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "38a175361917841ab51d647e39ebf6d03887b345867b3ffb74314c5093b388e6",
+          "proxy_tokens": 566,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "bf2097fe1035646729220ade6348a1cd4e0f1e19f6d7f9e987da447f25966d6a",
+          "proxy_tokens": 1187,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "96c274d4462b4ff61cab8624487a6626414f37f2542422cd169eca0d61984771",
+          "proxy_tokens": 2385,
+          "rows": 52,
+          "counts": [
+            52
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B27-2K",
+      "metadata_tokens": 81,
+      "handle_rows": [
+        43
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b2e806c6b4a7",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 882
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b2e806c6b4a7",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 885
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b2e806c6b4a7",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 158
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                117,
+                60
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 117,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "e46ea9db5a79250596dea95add366d4bd138aa16ac1fe4000e7288170aff673b",
+          "proxy_tokens": 81,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "943cc6e0963b7db8d66ae5a40177c445e53b123dfc874d4fc0d9a5df836731f6",
+          "proxy_tokens": 260,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "57bb0d81248ea8d79c8292a2117de36c0049fbdc56a082fb7742974d6d1a03c9",
+          "proxy_tokens": 570,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "ee47ab3364f63de89fb2d4d72e63c2c202c13d22b549d95c1598527d4fd9ee75",
+          "proxy_tokens": 1191,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 1,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "9436be7cb33d6b5e57e8a8345ce841c69a7aa0cbb8eb99cf6ea5f517e37bac3e",
+          "proxy_tokens": 2003,
+          "rows": 43,
+          "counts": [
+            43
+          ],
+          "protected_records": 2,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B27-36K",
+      "metadata_tokens": 81,
+      "handle_rows": [
+        806
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "671ed273cb20dda986fbf9e38a1e82e124cf7de7c726252e7f66c48db93a81fc",
+          "proxy_tokens": 81,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "fc9cdda191706224e081ab4ace4526646da258e12e3faf7fff5545dafb24b418",
+          "proxy_tokens": 257,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "b2e47990f343d78cefc952b2a866892abe4fe484d5f12218c0afc223e3321908",
+          "proxy_tokens": 571,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "10a2624f8f5a1745694c002274cf560951973f5b58596bbf3665356f043fef23",
+          "proxy_tokens": 1192,
+          "rows": 25,
+          "counts": [
+            25
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "46c51c013b12629261d91df3a35a4919e211f7e2897bdd0c83a18d0c1ee624b7",
+          "proxy_tokens": 2389,
+          "rows": 52,
+          "counts": [
+            52
+          ],
+          "protected_records": 0,
+          "required_records": 2,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B28-2K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        23,
+        18,
+        4
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_0b4dcd6c2d75",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 888
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_0b4dcd6c2d75",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 159
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_675f342f1584",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 721
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c40d53ab9840",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 119
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "min",
+              "numbers": [
+                1,
+                19,
+                11,
+                9,
+                36,
+                16,
+                16
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 1,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "3b4c2abdd1ed442ce23a6894adfe3af233b18e014153535fda96c4f8a602f6fc",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "818725a5575d2bb84d0d6f5483b57e80f6c863dbea5156dc8240fc312e837cb6",
+          "proxy_tokens": 290,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 1,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "ababad8adef59cbedde8db6caad33c7cbf144742f1495df1c79c597edce547ac",
+          "proxy_tokens": 557,
+          "rows": 10,
+          "counts": [
+            3,
+            3,
+            4
+          ],
+          "protected_records": 3,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "df1b75069ddbad1c690596ee488ec115cb86c02b7ea1727b31c7813e972fad96",
+          "proxy_tokens": 1163,
+          "rows": 24,
+          "counts": [
+            10,
+            10,
+            4
+          ],
+          "protected_records": 5,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "c53a909414e0d223edccc2b358adf5783212cfb72a0ee50b597a0f5f1828af23",
+          "proxy_tokens": 2055,
+          "rows": 45,
+          "counts": [
+            23,
+            18,
+            4
+          ],
+          "protected_records": 10,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B28-36K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        442,
+        383,
+        35
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "054d4e283a6a758aa6e284ccf96610d2b71a9b0237f6ce0cedb24c4c501a87e2",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "2ce30e825da5c30ff9f66d5106b6ca0fc0a2e11982530f2d244cac54bca73bf8",
+          "proxy_tokens": 283,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "1789f7a9b34a3cf622a47ca6ad23988f0c99cce86fcdd9212bd012ab19fcff5b",
+          "proxy_tokens": 577,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "d12513d3c1bdbbc1f287328fcee02dc1da37f81ba373e56f505a183990ce61b4",
+          "proxy_tokens": 1190,
+          "rows": 29,
+          "counts": [
+            7,
+            8,
+            14
+          ],
+          "protected_records": 1,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "d6976c181229634b58716e22207a995294d2ab3e4fbb3d642d9fab7b4ae9dd5e",
+          "proxy_tokens": 2394,
+          "rows": 64,
+          "counts": [
+            16,
+            18,
+            30
+          ],
+          "protected_records": 1,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B30-2K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        22,
+        19,
+        4
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_f760be06b433",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 876
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_f760be06b433",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 115
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_a8c4352e2f18",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 748
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_ed8532584f6c",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 119
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                2,
+                3,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 7,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "bc45ca462b8e0d1a2af65dd8ff98adbf4840fde0e61b8b5fb0cf01a45f9ca78e",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "56a6b6f933c55b665faa09a7ff7ce208bf60951f02718bae3e31e5fb41e6992c",
+          "proxy_tokens": 285,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "4b480fe01166bf4f6af899e665aa32f07e4925661deaa761ed39fb33fe044ee3",
+          "proxy_tokens": 594,
+          "rows": 11,
+          "counts": [
+            3,
+            4,
+            4
+          ],
+          "protected_records": 2,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "7566987727d088b3165c05d7cf0b2f4c272fad946cc13d61ea391e4b87d9409e",
+          "proxy_tokens": 1181,
+          "rows": 25,
+          "counts": [
+            10,
+            11,
+            4
+          ],
+          "protected_records": 5,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "91427e0c5a0ac7d2f823f3d3c57932d1b69ef660073f1b9217c2af8197d74bcf",
+          "proxy_tokens": 2026,
+          "rows": 45,
+          "counts": [
+            22,
+            19,
+            4
+          ],
+          "protected_records": 7,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B30-36K",
+      "metadata_tokens": 203,
+      "handle_rows": [
+        446,
+        380,
+        35
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "97048be02499a8c9c1b5bbc87a8d327738add33e0ac205ec1bc546f576774147",
+          "proxy_tokens": 203,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "03c4cc7683413779a2ea8e13771417da76baf45339cddfbad13d708c4817e502",
+          "proxy_tokens": 284,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "0637c32894c2928208f01c94b8d81f5bd21ea58980472955f227000e9ea8e366",
+          "proxy_tokens": 580,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "b2f287289a17973534c2e37a18d466f567c53d5b68a32f6d8e748c6e1cba2d53",
+          "proxy_tokens": 1187,
+          "rows": 29,
+          "counts": [
+            7,
+            8,
+            14
+          ],
+          "protected_records": 0,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "4c03993668a2783ab8c56a90355b91c0c78a703af2ffaa4f5066a0ccc0af1396",
+          "proxy_tokens": 2396,
+          "rows": 64,
+          "counts": [
+            16,
+            19,
+            29
+          ],
+          "protected_records": 1,
+          "required_records": 7,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B31-2K",
+      "metadata_tokens": 147,
+      "handle_rows": [
+        23,
+        22
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_982e4c1341e9",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 881
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_982e4c1341e9",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 156
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_80e9cab688dc",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 775
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_80e9cab688dc",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 101
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                167,
+                182
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 182,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "af8a5440b0053baa0fb6fea0cb011160118100dbeb1a8691ab31a9493d9e2c1b",
+          "proxy_tokens": 147,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "6d49175f3248e6267949cbf42beac37073d781b9b46e6d81150746e081eded0b",
+          "proxy_tokens": 269,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "07821bf823c2a8984388c7eb6a69f28f8495b783261480d679236b0f1f81bebc",
+          "proxy_tokens": 565,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 1,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "755c91c6d22cfa2e00cfb89b2b58344e53c31b2a3278514bee1ee00cece23fe2",
+          "proxy_tokens": 1195,
+          "rows": 25,
+          "counts": [
+            11,
+            14
+          ],
+          "protected_records": 2,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "021bf3b8ad89c3ad87c8b3955ac8ec5c52e2596a0371d56bf675879de811c978",
+          "proxy_tokens": 2030,
+          "rows": 45,
+          "counts": [
+            23,
+            22
+          ],
+          "protected_records": 3,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B31-36K",
+      "metadata_tokens": 147,
+      "handle_rows": [
+        454,
+        393
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "773171cf7d981601263f1fbaf3d3a89fce9b71e3440b52bcc8b1669e17f96179",
+          "proxy_tokens": 147,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "eab5f4cf920941855f68b2354cbbd4a783c295e40b66af0f1a0569dad7d512e6",
+          "proxy_tokens": 277,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "35a4a3589e7d1eafd5b5704f3a54937cf0c4451a9a327784632850a4a0011aa7",
+          "proxy_tokens": 574,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "4635e6113aa00aecd67948d0820c3dd16bccb22f45e412ecab3e188a1d6b97e1",
+          "proxy_tokens": 1197,
+          "rows": 25,
+          "counts": [
+            12,
+            13
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "90fc3fb5b6239830c384e13aa8b2ce3ebd632f98c26a5b63b0111457ec0e1194",
+          "proxy_tokens": 2382,
+          "rows": 53,
+          "counts": [
+            25,
+            28
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B33-2K",
+      "metadata_tokens": 145,
+      "handle_rows": [
+        23,
+        22
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_8864c953abbf",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 881
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_8864c953abbf",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 155
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_8ae2f04b26bf",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 777
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_8ae2f04b26bf",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 101
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 2,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "55ad78a00ae84c5347728d10e5bc89a6fc9c47bf2c813c2b89f7109243d913af",
+          "proxy_tokens": 145,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "f57070cccf76d8e19f9df78d910db0f612e8a3a667bb6bf426688cc50245f146",
+          "proxy_tokens": 264,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "68e465502737bcd16f0bbc8eca07f35efa0c3fc49d6b20f9943be70ed6536b37",
+          "proxy_tokens": 599,
+          "rows": 11,
+          "counts": [
+            5,
+            6
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "dab6e2d300eb08edd377c44aaf1cf0d3c0e9f1fbe5d4cba5286cd060706de3c9",
+          "proxy_tokens": 1189,
+          "rows": 25,
+          "counts": [
+            12,
+            13
+          ],
+          "protected_records": 2,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "2345e6daee6ce273eadd9b22de354af1bafbe30121889cd7b309439839e10c57",
+          "proxy_tokens": 2029,
+          "rows": 45,
+          "counts": [
+            23,
+            22
+          ],
+          "protected_records": 3,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B33-36K",
+      "metadata_tokens": 145,
+      "handle_rows": [
+        453,
+        394
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "562a42726023ee1a5e055c710a368146c2df09054452213885bdf213a1c2742d",
+          "proxy_tokens": 145,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "fec1b3fd5baea02a06b782907c8aea14d1f462af088042477072328ee8ed60d2",
+          "proxy_tokens": 266,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "71e10d084d54a5118d0cc00ca8341388ac2871b5c525f399eb668b6bdd3d2a01",
+          "proxy_tokens": 600,
+          "rows": 11,
+          "counts": [
+            5,
+            6
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "be43e5a7197cf0df1b40a3e5be45600a8476bb6133b608ab788349524a02611c",
+          "proxy_tokens": 1196,
+          "rows": 25,
+          "counts": [
+            12,
+            13
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "fdb2481c7f7dbfa4b5e1547996f506fd87690182447ba3f0c4241279691263a8",
+          "proxy_tokens": 2378,
+          "rows": 53,
+          "counts": [
+            25,
+            28
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B34-2K",
+      "metadata_tokens": 211,
+      "handle_rows": [
+        21,
+        16,
+        11
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_e19e90854ebe",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 881
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_e19e90854ebe",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 70
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_34768a325dca",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 635
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_5316b47bb19b",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 286
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                9,
+                2,
+                7,
+                1,
+                3
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 9,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "a652d6f7f4c994ac1b38e814504cec98984127bcd8c9a4f1dc6381306755678c",
+          "proxy_tokens": 211,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "798d4323e0624c6fc0bf9c1333910787edd02e656a01004a555183c98e94c091",
+          "proxy_tokens": 293,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "2067b78c4b06bfbc25bd5a13e96377c90dc85e9ec5cb0c5a7a3c23bf24b6c5a5",
+          "proxy_tokens": 588,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 3,
+          "required_records": 13,
+          "protected_revision_records": 3,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "d1adb7e6141d10d0a98dccf4dae1a25babd2048a57789dfd8c2cdba3cf9b7d01",
+          "proxy_tokens": 1195,
+          "rows": 28,
+          "counts": [
+            8,
+            9,
+            11
+          ],
+          "protected_records": 8,
+          "required_records": 13,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "7ff2ee1493514a14b0ad416c3a25897ceed7ee6d91ca6cde44aef287f5b619da",
+          "proxy_tokens": 2053,
+          "rows": 48,
+          "counts": [
+            21,
+            16,
+            11
+          ],
+          "protected_records": 13,
+          "required_records": 13,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B34-36K",
+      "metadata_tokens": 211,
+      "handle_rows": [
+        414,
+        360,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "3c4ae9f017a3617cab6d023ae982b2566cf584d5311208e93d7fd0db5295d7e4",
+          "proxy_tokens": 211,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "395f13fd28f5fa97bd0e3eb13a56d3d8962e14a7528bf338b89e73541ddfc70a",
+          "proxy_tokens": 294,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "be182e6923b7a59b7daa2f4a89519ab5eba008a9f26267b1ca7de4dbc2c73d5c",
+          "proxy_tokens": 588,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "c1540a0b1d5272acb79a25134f721fce579032be5f973a8f03c439a0acbdf35e",
+          "proxy_tokens": 1195,
+          "rows": 29,
+          "counts": [
+            7,
+            8,
+            14
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "452c0018a741d9d8af944d1d0622b4ef289e1e9b128c1ece533599ee17c67a87",
+          "proxy_tokens": 2400,
+          "rows": 63,
+          "counts": [
+            17,
+            18,
+            28
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B36-2K",
+      "metadata_tokens": 207,
+      "handle_rows": [
+        21,
+        17,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_4ee7ce7dccb2",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 883
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_4ee7ce7dccb2",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 71
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_aa0e5d9926ee",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 680
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_1bca7fc2bc10",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 206
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 3,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "127f6bdc89ec6f5d712ac57432afbc70bf9b76e500e3ff61382a5b872c9b384f",
+          "proxy_tokens": 207,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "25e02d3392d6bb2752a979e95cd29b1afa6dbce1c7e1b04d506cd0b4b5e847b1",
+          "proxy_tokens": 295,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "08b0c280dc2b4b955e252e82f45cf897fa4d07011219300d98c1e291d10a6ee2",
+          "proxy_tokens": 584,
+          "rows": 12,
+          "counts": [
+            3,
+            3,
+            6
+          ],
+          "protected_records": 4,
+          "required_records": 10,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "2e1e6901c2173fb172a309970af15f6a3ab384ba4b87d81df6131da1717deac1",
+          "proxy_tokens": 1170,
+          "rows": 28,
+          "counts": [
+            8,
+            10,
+            10
+          ],
+          "protected_records": 7,
+          "required_records": 10,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "81ce54d952c5bf98b07af155c3eee22ff0d578f1012d445391f3c4bb9653ba58",
+          "proxy_tokens": 2018,
+          "rows": 48,
+          "counts": [
+            21,
+            17,
+            10
+          ],
+          "protected_records": 10,
+          "required_records": 10,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B36-36K",
+      "metadata_tokens": 207,
+      "handle_rows": [
+        423,
+        366,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "d55e89708f3d221f743692abd4ab21a9812be7e665b57743b99b9bf15648e0ac",
+          "proxy_tokens": 207,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "499ebe067506d7a6db2eaf674f4af52c7069919ff60d195bb66fe995c0b42824",
+          "proxy_tokens": 288,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "e585738da0dfc39d9f7c6335179215c1088dc968cf930cbbaf67d87408c58aef",
+          "proxy_tokens": 594,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "708c618cda95b57cfa181bbd75f73ea0dc5fbad373a2f2bf9e1b8850b62a8567",
+          "proxy_tokens": 1195,
+          "rows": 32,
+          "counts": [
+            8,
+            8,
+            16
+          ],
+          "protected_records": 0,
+          "required_records": 10,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "cffd305ceff51574fcfe46c0a33d21ad10e85e5a9ee68b459415f83e4f2b9cfd",
+          "proxy_tokens": 2392,
+          "rows": 72,
+          "counts": [
+            16,
+            18,
+            38
+          ],
+          "protected_records": 2,
+          "required_records": 10,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B38-2K",
+      "metadata_tokens": 205,
+      "handle_rows": [
+        23,
+        17,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_22f7752feb7b",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 881
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_22f7752feb7b",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 156
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_16ed8bd11407",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 662
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_cb1a10cbb1d1",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 203
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                6,
+                35,
+                34,
+                2,
+                12,
+                14
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 35,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "f4989730f1217bdb16bc69ea4a60e49559e1c1e099c77324dfe6a8ea55fa729a",
+          "proxy_tokens": 205,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "043d456015493f611f6074373fd1107dcebb075b287c4fe50ba8e722e23c0550",
+          "proxy_tokens": 288,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "8b4a136cc8b9ca8136a7155d7d4c4d371c740a6df8a3a5413f3565c09d69e5a0",
+          "proxy_tokens": 594,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 5,
+          "required_records": 13,
+          "protected_revision_records": 3,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "e2aa10f4ffd324adbc2371b057b4e702341058acbf44b646c35d619b10ba470f",
+          "proxy_tokens": 1181,
+          "rows": 29,
+          "counts": [
+            9,
+            10,
+            10
+          ],
+          "protected_records": 9,
+          "required_records": 13,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "9e5465dd6aeed18c3a03b5b83455b7f4d73e4ec398eb26c23db90a510ac44ee2",
+          "proxy_tokens": 2082,
+          "rows": 50,
+          "counts": [
+            23,
+            17,
+            10
+          ],
+          "protected_records": 13,
+          "required_records": 13,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B38-36K",
+      "metadata_tokens": 205,
+      "handle_rows": [
+        430,
+        364,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "07024732ca6acb81dc5581ee858d07b1df0463c5e7a057c5f2bb7b96c40e4078",
+          "proxy_tokens": 205,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "60807c4e112fd713497eaa0601b4217eff74704e3de1da40b89ec7842eafb61e",
+          "proxy_tokens": 287,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "4ec279954e2d01a216a4c92a00c8570e8d676cdd067a13cc542b2e0202174050",
+          "proxy_tokens": 595,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "f2d3cd042c392ba656c47a320c6eeb1f179443aa689946bd0d68221d95cd95ee",
+          "proxy_tokens": 1197,
+          "rows": 32,
+          "counts": [
+            8,
+            8,
+            16
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "6bd0d2c33835f2ac5fa4864b28ff38e1dd887636a56bb33d0f39f6d8efa738db",
+          "proxy_tokens": 2394,
+          "rows": 71,
+          "counts": [
+            17,
+            18,
+            36
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B41-2K",
+      "metadata_tokens": 81,
+      "handle_rows": [
+        42
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_27d64a5f3738",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 903
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_27d64a5f3738",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 915
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_27d64a5f3738",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 119
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 4,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "9108389cac0b63202c6ed1b558b645da9130a480ffe77cd747e52216683facb1",
+          "proxy_tokens": 81,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "b125af66f40955ee60a66b01d0b413b36a6b9b030327b13fbb8cd2ea9b5bbdf1",
+          "proxy_tokens": 267,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "f04cd1d26658452e2a430cd6a2bec1f19798c04782d2b598a3c6aeeee5a33cfa",
+          "proxy_tokens": 588,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 1,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "60ef9e28a1c89248a456561f4bceeb25728cbe5f8f7248ab222d05160ef0f6f7",
+          "proxy_tokens": 1184,
+          "rows": 24,
+          "counts": [
+            24
+          ],
+          "protected_records": 3,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "23b8932539474b9eef7c27a7debe2589c831fcf7873f3256db1f9921202e3686",
+          "proxy_tokens": 2016,
+          "rows": 42,
+          "counts": [
+            42
+          ],
+          "protected_records": 4,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B41-36K",
+      "metadata_tokens": 81,
+      "handle_rows": [
+        772
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "b5c89217d5642133d1c7f0d3fee2468d6ab1ce7940c0474fd338199dc5b58c8c",
+          "proxy_tokens": 81,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "feb2b86ca3f1a59dc364175c89df4d7cee85828c28c76077b608c1cd9df98c3d",
+          "proxy_tokens": 273,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "688ba54af73bb91686aad9f03e2680530465f2d639069077a5c7a6f9542a8e6d",
+          "proxy_tokens": 597,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "185b8dd98b793d7bf2df35fa3f14924ffc94d655368266603668feaea8857eef",
+          "proxy_tokens": 1160,
+          "rows": 23,
+          "counts": [
+            23
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "bfe266c10d087ce6c70a304cb4c0856fda3ac1ef35975d5b3fec07be75c0ca8e",
+          "proxy_tokens": 2369,
+          "rows": 49,
+          "counts": [
+            49
+          ],
+          "protected_records": 0,
+          "required_records": 4,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B45-2K",
+      "metadata_tokens": 80,
+      "handle_rows": [
+        42
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b043533c012",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 909
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b043533c012",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 920
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3b043533c012",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 117
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 6,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "7d2befcd61fe83443e456a1452521b0e318f63eab8e53e87b4eb7f8b0f89eb66",
+          "proxy_tokens": 80,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "92d44566feb96c5daa433ca2bebc26b4c62250d3ba967d5ae691d075051af6d9",
+          "proxy_tokens": 265,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "58102edcae8d9009cd3b60fe69e6cf0e3b3ba45bfdf2c776074e6bd0d2aa29f3",
+          "proxy_tokens": 599,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 2,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "58f58ed1d68885ed4dcedd77c6035b7371b4600847b09a84d8d4f4dfcd81a6d1",
+          "proxy_tokens": 1197,
+          "rows": 24,
+          "counts": [
+            24
+          ],
+          "protected_records": 3,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "a13b113d3de2f38664526467d121a7b8b4ec4ee7b8a2f42ecb250447c3016b7d",
+          "proxy_tokens": 2024,
+          "rows": 42,
+          "counts": [
+            42
+          ],
+          "protected_records": 6,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B45-36K",
+      "metadata_tokens": 80,
+      "handle_rows": [
+        773
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "44e9f7d41cf1bbe02d5c2e45c46e969e97d715a16f4b2af66caee9d343e780d2",
+          "proxy_tokens": 80,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "9fa9c11f5f435d4dba41400393cd9b79a5cf672f134c87947186a866f4fd4866",
+          "proxy_tokens": 265,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "f1737b6643ab1df2f857be89a0a1da543886fa0ec536860e2513cc0465bdf096",
+          "proxy_tokens": 591,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "2e8d6962bf94b78ae4311196f0a750fd4c737ec38d733820f57d7c4490adc27e",
+          "proxy_tokens": 1158,
+          "rows": 23,
+          "counts": [
+            23
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "2b318053a2c82c406e01ad4fe820bddbbc5aad69ed21ab47a86ec50614ec5db7",
+          "proxy_tokens": 2369,
+          "rows": 49,
+          "counts": [
+            49
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B47-2K",
+      "metadata_tokens": 82,
+      "handle_rows": [
+        42
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c0769b7aad4f",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 922
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c0769b7aad4f",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 918
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_c0769b7aad4f",
+              "offset": 40,
+              "limit": 20
+            },
+            "return_tokens": 114
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                610000,
+                540000,
+                124000
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 610000,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "4adfb3a31159f3a69febb4e6e5296383311c0cf158ee75225b3077ec791c34df",
+          "proxy_tokens": 82,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "49fde486b1dc723dbb99d5550383233623ea69bdd096fe56109ae0c3dcc2d2f6",
+          "proxy_tokens": 264,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "e8ef7076fb4686ad25c67e3c07f37e861421345813c4a4ad43f24d97faecee1f",
+          "proxy_tokens": 588,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "c80ed9638016bf403c59949431ba6ce3b7d0143f0a076c6cf20cc926cf46c855",
+          "proxy_tokens": 1191,
+          "rows": 24,
+          "counts": [
+            24
+          ],
+          "protected_records": 2,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "ff574d4968c93bd0ca48111d05350fc81e06b454d33a87413b4515ede60a54da",
+          "proxy_tokens": 2034,
+          "rows": 42,
+          "counts": [
+            42
+          ],
+          "protected_records": 3,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B47-36K",
+      "metadata_tokens": 82,
+      "handle_rows": [
+        775
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 2,
+        "rounds": 2,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "5631d3c790a7c6ab8f1503e2c61b3347794427b4f8b885e648e112c9ab04f19c",
+          "proxy_tokens": 82,
+          "rows": 0,
+          "counts": [
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "901e937a83516f6cbc0e4a642e4bbfa4f312b31d886bc76879d4d2c1b0d2e485",
+          "proxy_tokens": 269,
+          "rows": 4,
+          "counts": [
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "6febe7b4a8180f516931e0cc91776fc9cf4a4d57e23bebbdf9bfe61851b0bbbb",
+          "proxy_tokens": 600,
+          "rows": 11,
+          "counts": [
+            11
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "945f4c6b0e68cf1ef98a6e70795fa1ed284d69b8eaea7866c4e4ceb692e4d1ff",
+          "proxy_tokens": 1193,
+          "rows": 24,
+          "counts": [
+            24
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "2d32dc15edb27065e46c4f19ac1cd3e99b053de73fb6c47313b3e4f363c43c59",
+          "proxy_tokens": 2394,
+          "rows": 50,
+          "counts": [
+            50
+          ],
+          "protected_records": 0,
+          "required_records": 3,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B48-2K",
+      "metadata_tokens": 202,
+      "handle_rows": [
+        21,
+        18,
+        4
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_1756d9d25e1c",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 910
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_1756d9d25e1c",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 71
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_2b6fd7f92ed2",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 777
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_bd709affa46b",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 108
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 5,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "59e676ae983999c753d76d66e2dc3bf06673c427391d762e3f833da8d0f242f7",
+          "proxy_tokens": 202,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "04477644290233f6cab0eda8f05893c7e163838e6f498b84eeee356db383fcb4",
+          "proxy_tokens": 291,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "9e9431484be311dfb6e5ed2bcc6aa99812cccde98bf8c8d130d01ef0d7f5c73a",
+          "proxy_tokens": 595,
+          "rows": 11,
+          "counts": [
+            3,
+            4,
+            4
+          ],
+          "protected_records": 1,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "2347d0fe34ba3c9bb4765c9de21b8c2668710fc4a3ae191c93716d3be622b14b",
+          "proxy_tokens": 1193,
+          "rows": 24,
+          "counts": [
+            10,
+            10,
+            4
+          ],
+          "protected_records": 5,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "1a1ace5befbca1bdef4afb500c532add9138440d7dcc7cf62c58376d24ea4bd0",
+          "proxy_tokens": 2031,
+          "rows": 43,
+          "counts": [
+            21,
+            18,
+            4
+          ],
+          "protected_records": 8,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B48-36K",
+      "metadata_tokens": 202,
+      "handle_rows": [
+        410,
+        374,
+        25
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "939c5433b9ca4ee9bdccb98fff07822fdf14eaac8c422a7b479caca99ee52054",
+          "proxy_tokens": 202,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "4aed981e418cf4dc7898ed1ed36e0cf7a9bc5d5ee6066966561250dc19a7dc9f",
+          "proxy_tokens": 281,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "1dfced9f83e2d69ec9adbbbd9240294d984caa166f06a4f2af13f83088980075",
+          "proxy_tokens": 575,
+          "rows": 11,
+          "counts": [
+            3,
+            3,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "06a8ee8d58a71c1e272080c78e16d8c28647a5ea64a1d8d2187cad526e5c00b5",
+          "proxy_tokens": 1194,
+          "rows": 29,
+          "counts": [
+            7,
+            9,
+            13
+          ],
+          "protected_records": 0,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "05cfa6846c2e585b90d3466bc02ed6bd331a79a5f56310c1b33f0e622d6aaf70",
+          "proxy_tokens": 2398,
+          "rows": 61,
+          "counts": [
+            17,
+            19,
+            25
+          ],
+          "protected_records": 1,
+          "required_records": 8,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B49-2K",
+      "metadata_tokens": 144,
+      "handle_rows": [
+        22,
+        19
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_60d4ac83c358",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 922
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_60d4ac83c358",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 116
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_64df0c1cb1a5",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 847
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 4,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "975c2c94d11320d200aa0f37772c1fcd8ea697c9b478dedda2d872dcb03ba370",
+          "proxy_tokens": 144,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "12e11d6f72ee868d64388a8894958fdc647ffabdaa422a98d77bb017caff0e9a",
+          "proxy_tokens": 276,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "a843daef08b7f90b12dc6100d84002930811af0337cdfaf4239e8261f6168d8d",
+          "proxy_tokens": 579,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 1,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "f7f06dad4e78cbb9e89fa5da433fc23669d7ea54130ba48249762faaa646d605",
+          "proxy_tokens": 1187,
+          "rows": 23,
+          "counts": [
+            11,
+            12
+          ],
+          "protected_records": 2,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "9ae314c11f7d7a4aa4b97a9af9ed0835c4ac6be81aac1a78345739c8e13ae4c3",
+          "proxy_tokens": 2020,
+          "rows": 41,
+          "counts": [
+            22,
+            19
+          ],
+          "protected_records": 5,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B49-36K",
+      "metadata_tokens": 144,
+      "handle_rows": [
+        404,
+        376
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "ee238eb4cba8f5ce04358146b53746daff3d9e55538d5ef2b75d9c9a4fd20ccf",
+          "proxy_tokens": 144,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "aa4f8e4acd386276853264c468df1dbf1cfd1c7c8dcd8552563d6f989d365150",
+          "proxy_tokens": 276,
+          "rows": 3,
+          "counts": [
+            2,
+            1
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "a179596954237409ae2fc5e80ed03fd0db3fd6ccba570a514f9f4a2c866f37f5",
+          "proxy_tokens": 599,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "fe29e7ad2e370eadb8b1a646f76ccca2e101ea31ca237771507f4e55d966a483",
+          "proxy_tokens": 1168,
+          "rows": 23,
+          "counts": [
+            11,
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "b769fea92b37721bedeede79266e6252c185ef82c7e20226698ced786c3d988e",
+          "proxy_tokens": 2395,
+          "rows": 49,
+          "counts": [
+            25,
+            24
+          ],
+          "protected_records": 0,
+          "required_records": 5,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B51-2K",
+      "metadata_tokens": 141,
+      "handle_rows": [
+        22,
+        18
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_e0bd00edfcfe",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 908
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_e0bd00edfcfe",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 116
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_ca325f44ee32",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 870
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                38000000,
+                790000,
+                305000000,
+                16000000,
+                23000000
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 305000000,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "2b89a85025770c6fa67e901c5dd34271be92186b90918febcd06e2e3737ecdfc",
+          "proxy_tokens": 141,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "24a57287d0009e1485ee5bfae9803395d373806bf6397371d2791da54eae2ba8",
+          "proxy_tokens": 295,
+          "rows": 3,
+          "counts": [
+            2,
+            1
+          ],
+          "protected_records": 1,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "19d00665fa77515a8a49a87577c81dd63f95fb4f3259a8da19f1e0d25b4f796c",
+          "proxy_tokens": 565,
+          "rows": 9,
+          "counts": [
+            5,
+            4
+          ],
+          "protected_records": 1,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "bab47800ded19019bb08de3df79b88a9ad3495e5b67714f706adcb863e94636e",
+          "proxy_tokens": 1162,
+          "rows": 21,
+          "counts": [
+            11,
+            10
+          ],
+          "protected_records": 4,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "bb59b62c67b1901ce055d20bf0a74e9b3470e16ba575f96182160bfa12c1a674",
+          "proxy_tokens": 2024,
+          "rows": 40,
+          "counts": [
+            22,
+            18
+          ],
+          "protected_records": 6,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B51-36K",
+      "metadata_tokens": 141,
+      "handle_rows": [
+        402,
+        377
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "c2f6c2e78ea39b444e2475363cf0068be1d40d93b49a38a488fab8be9d5ce7c9",
+          "proxy_tokens": 141,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "8bed5d87fe04f7a72718074dcdeba95ac24247cc96c219553d4785159dfbb2bd",
+          "proxy_tokens": 272,
+          "rows": 3,
+          "counts": [
+            1,
+            2
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "2cb93c430ee33db361b8361627a46d5e3ea381d3909d8f6c860587a7e7ac1317",
+          "proxy_tokens": 597,
+          "rows": 10,
+          "counts": [
+            5,
+            5
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "bb3f8931541308f6ff0af0d3707f67a65435a3641be5c96c3d036573cb72247a",
+          "proxy_tokens": 1192,
+          "rows": 23,
+          "counts": [
+            11,
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "198009f03fb0856756e30e35fa365e867cf0873b7d2f9b74f219fc4cd45a1f8f",
+          "proxy_tokens": 2396,
+          "rows": 49,
+          "counts": [
+            24,
+            25
+          ],
+          "protected_records": 0,
+          "required_records": 6,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B56-2K",
+      "metadata_tokens": 200,
+      "handle_rows": [
+        22,
+        16,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_45200d8af8b5",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 907
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_45200d8af8b5",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 116
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_7e2860fd4c48",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 722
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_e5856880089e",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 201
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 6,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "264207279f9d8d72cec4dcc86a5e5ce0f6e7ab72e7442cae1b207b08d9f7dc7c",
+          "proxy_tokens": 200,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "bfacfb5dd2932ceda3cb33272fe392a0bc030501fd7c501e0cef19a69bc93249",
+          "proxy_tokens": 289,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "c7b08af2be24b6e9bad50cc1fd8d0855d8f6ad3fb77821f44fdbb8f7bfb82e7c",
+          "proxy_tokens": 588,
+          "rows": 12,
+          "counts": [
+            3,
+            3,
+            6
+          ],
+          "protected_records": 5,
+          "required_records": 13,
+          "protected_revision_records": 3,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "6f0ce8e34f7df7d751ce561798e9c8f7770c078311ff6ea7c57896e95fdef13d",
+          "proxy_tokens": 1186,
+          "rows": 27,
+          "counts": [
+            9,
+            8,
+            10
+          ],
+          "protected_records": 9,
+          "required_records": 13,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "51ea4e00d6a236f0af201a8188e80b4a5b85c8bc14e3fee09335211cd83349d0",
+          "proxy_tokens": 2119,
+          "rows": 48,
+          "counts": [
+            22,
+            16,
+            10
+          ],
+          "protected_records": 13,
+          "required_records": 13,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B56-36K",
+      "metadata_tokens": 200,
+      "handle_rows": [
+        378,
+        354,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "795ad25d40f3579863eb4dad8960cd6784f6181bca6028db1d2417518853509e",
+          "proxy_tokens": 200,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "286388333c96501994c71497d7ee4c79d0c68a14c6ceb62b0c86b3f224533b17",
+          "proxy_tokens": 294,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "8cd5a44b0d56b8a34ba6dc01bbe192d615e7c39c690c5a767f9a3d79175630d7",
+          "proxy_tokens": 598,
+          "rows": 12,
+          "counts": [
+            3,
+            3,
+            6
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "61a669c3c2ea2b2bdf3cd33332843a1a2aa1efad915533c060ce0816f221eb99",
+          "proxy_tokens": 1185,
+          "rows": 30,
+          "counts": [
+            7,
+            7,
+            16
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "c8c8a3acaaec01f19a2486c57469d1499bfa1fc45dca1045ae30108b9f74ba63",
+          "proxy_tokens": 2386,
+          "rows": 69,
+          "counts": [
+            16,
+            16,
+            37
+          ],
+          "protected_records": 1,
+          "required_records": 13,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B57-2K",
+      "metadata_tokens": 138,
+      "handle_rows": [
+        35,
+        14
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_6a7568973f22",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 936
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_6a7568973f22",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 689
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b04e4dd9c375",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 272
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "sum",
+              "numbers": [
+                1,
+                1,
+                1,
+                1,
+                1
+              ]
+            },
+            "return_tokens": 5
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 5,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "2e934ec4480f099b9e81776cdd9725d4fc6a43887121868b9235a5feed5f13b8",
+          "proxy_tokens": 138,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "64f07c4318a6d4bf486c221d6ec2a34c967fc6a66bc14a9cdbcfec4e283be5ed",
+          "proxy_tokens": 295,
+          "rows": 5,
+          "counts": [
+            2,
+            3
+          ],
+          "protected_records": 1,
+          "required_records": 11,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "b4e8a080bb266b9ab1ba3ebcf95d156f1009ce64386137031b6a91f3980d11c3",
+          "proxy_tokens": 584,
+          "rows": 16,
+          "counts": [
+            5,
+            11
+          ],
+          "protected_records": 4,
+          "required_records": 11,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "dcb0180e7898f062b0673e7b3be434498834e8f4e2ba495c29567980484d6ff0",
+          "proxy_tokens": 1158,
+          "rows": 30,
+          "counts": [
+            16,
+            14
+          ],
+          "protected_records": 7,
+          "required_records": 11,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "c60dd1785e377fea02d3b839879aae24d90d9512ae5c269a6b62e91041d72b71",
+          "proxy_tokens": 2042,
+          "rows": 49,
+          "counts": [
+            35,
+            14
+          ],
+          "protected_records": 11,
+          "required_records": 11,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B57-36K",
+      "metadata_tokens": 139,
+      "handle_rows": [
+        724,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 3,
+        "rounds": 3,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "78f7de1e1cbd14a20f58eedd61403788f51055ea1c5697c329490785be03ad32",
+          "proxy_tokens": 139,
+          "rows": 0,
+          "counts": [
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "cf17714da5d4668d2af8689a986c58bf5049f334abe1826c11d0a1b5bdd17f5c",
+          "proxy_tokens": 288,
+          "rows": 5,
+          "counts": [
+            2,
+            3
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "e0f80c6d7a1d39fe3eb1515c8039b5ef798277b783aebac9285b525de000864e",
+          "proxy_tokens": 596,
+          "rows": 17,
+          "counts": [
+            5,
+            12
+          ],
+          "protected_records": 0,
+          "required_records": 11,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "0634042a7cac9f906b7a4ad96d67c7ad4897ad112abb04b81f21053ae8a1c81c",
+          "proxy_tokens": 1186,
+          "rows": 39,
+          "counts": [
+            11,
+            28
+          ],
+          "protected_records": 2,
+          "required_records": 11,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "201c7c829d8f378f0602a3b136dab02a80a2afdbc1501127c87fec1cfdd55355",
+          "proxy_tokens": 2387,
+          "rows": 82,
+          "counts": [
+            24,
+            58
+          ],
+          "protected_records": 2,
+          "required_records": 11,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B58-2K",
+      "metadata_tokens": 208,
+      "handle_rows": [
+        20,
+        15,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_029cecc566ff",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 908
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_14b58b24cbf4",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 681
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_b5d273d7eb18",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 262
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "max",
+              "numbers": [
+                76700000,
+                1400000,
+                7720000,
+                462000,
+                9500000
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 76700000,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "e21c0bcc2b6601943df352d2fbeab66e0bb27d286693caa51a191e7e23ff82f4",
+          "proxy_tokens": 208,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "c949e0853c9cc0fe2be49588a81d9bcb2114a04ea0fbe76f25f47402fb4864da",
+          "proxy_tokens": 298,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "7477e9a927c20c48f5a9a2d1516b3bae42c8e693b2fdde0ed8d7987ed48e2815",
+          "proxy_tokens": 593,
+          "rows": 10,
+          "counts": [
+            3,
+            3,
+            4
+          ],
+          "protected_records": 3,
+          "required_records": 13,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "115390b20342e7006be46f04f40f31b6a6b9846d57feaa421c1cbc763c74494c",
+          "proxy_tokens": 1164,
+          "rows": 25,
+          "counts": [
+            8,
+            7,
+            10
+          ],
+          "protected_records": 9,
+          "required_records": 13,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "49fc3bff4b42d0429db5636dabc322cf8098ee1c6c2921602acf222f966b07be",
+          "proxy_tokens": 2052,
+          "rows": 45,
+          "counts": [
+            20,
+            15,
+            10
+          ],
+          "protected_records": 13,
+          "required_records": 13,
+          "protected_revision_records": 6,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B58-36K",
+      "metadata_tokens": 208,
+      "handle_rows": [
+        368,
+        349,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "3459ec23439dc17101e328617d3ced746bfec5b5d776097b8106c9db643b39fa",
+          "proxy_tokens": 208,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "88369848e1175754ee621ab10b88b6e2349a4f2eb665b2edd7f326977bee833f",
+          "proxy_tokens": 281,
+          "rows": 2,
+          "counts": [
+            1,
+            0,
+            1
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "4dbeb757d6745bfa8cfb9cdd293ce7a74128b5461178fd9d34db17edfc2e5a43",
+          "proxy_tokens": 596,
+          "rows": 10,
+          "counts": [
+            3,
+            3,
+            4
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "d53a70aa926249e9d8ddeac69a51a7f8126eac30d132fa500bef0a61f6d3d2c5",
+          "proxy_tokens": 1188,
+          "rows": 27,
+          "counts": [
+            7,
+            7,
+            13
+          ],
+          "protected_records": 0,
+          "required_records": 13,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "62d5c63b21b12e7a3c2dbefa8edef0d9f51b3678f9a291d9daafb3f7032618a2",
+          "proxy_tokens": 2392,
+          "rows": 60,
+          "counts": [
+            16,
+            16,
+            28
+          ],
+          "protected_records": 2,
+          "required_records": 13,
+          "protected_revision_records": 2,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B60-2K",
+      "metadata_tokens": 197,
+      "handle_rows": [
+        21,
+        16,
+        10
+      ],
+      "read_reference": {
+        "calls": [
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_49ac523388fa",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 919
+          },
+          {
+            "round": 1,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_49ac523388fa",
+              "offset": 20,
+              "limit": 20
+            },
+            "return_tokens": 70
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_23948d71b947",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 696
+          },
+          {
+            "round": 2,
+            "tool": "read_page",
+            "args": {
+              "handle_id": "h_3c05f66db777",
+              "offset": 0,
+              "limit": 20
+            },
+            "return_tokens": 203
+          },
+          {
+            "round": 3,
+            "tool": "calculate",
+            "args": {
+              "op": "min",
+              "numbers": [
+                110000,
+                675000,
+                4032000,
+                237000,
+                30000
+              ]
+            },
+            "return_tokens": 6
+          }
+        ],
+        "rounds": 3,
+        "requests": 4,
+        "value": 30000,
+        "width": 20,
+        "feasible": true,
+        "reason": "demonstrated full scan and arithmetic"
+      },
+      "previews": {
+        "0": {
+          "hash": "1d3c49e7ee76b9b01d255cda8019936ad2d89519e21856ca80276efae998fa0d",
+          "proxy_tokens": 197,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "2c1e8c999730c5521a6c361340eaa2a7f06b0dbd2c9d1feb71cb3088789f6c4f",
+          "proxy_tokens": 287,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "f6bd9f463539a47daf34efac293dcbbedc6c9ada59d4f128711664385cd14a66",
+          "proxy_tokens": 595,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 5,
+          "required_records": 12,
+          "protected_revision_records": 4,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "4f27d6f3020192fe90f40f27abc5d5d8e6057319768afd3a1947713d69e855f4",
+          "proxy_tokens": 1161,
+          "rows": 27,
+          "counts": [
+            8,
+            9,
+            10
+          ],
+          "protected_records": 8,
+          "required_records": 12,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "edecd3b815c1341cf9b8496dee876740df08bd9e3198ebaee0b617062ef79544",
+          "proxy_tokens": 2056,
+          "rows": 47,
+          "counts": [
+            21,
+            16,
+            10
+          ],
+          "protected_records": 12,
+          "required_records": 12,
+          "protected_revision_records": 5,
+          "nested_with_previous": true
+        }
+      }
+    },
+    {
+      "instance": "B60-36K",
+      "metadata_tokens": 197,
+      "handle_rows": [
+        379,
+        354,
+        118
+      ],
+      "noagg_reference": {
+        "feasible": true,
+        "calls": 4,
+        "rounds": 4,
+        "correct": true
+      },
+      "previews": {
+        "0": {
+          "hash": "4b137edc6e62cdedb0ff76fa9d18f44870ad06b12868d0904c164547a964f678",
+          "proxy_tokens": 197,
+          "rows": 0,
+          "counts": [
+            0,
+            0,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "300": {
+          "hash": "d3f7cd5849edec1801573d242ff956658b44f85b1f3e6a46f2b79c9ac283b050",
+          "proxy_tokens": 286,
+          "rows": 2,
+          "counts": [
+            1,
+            1,
+            0
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "600": {
+          "hash": "ecdf8f661eb9361402aeb69aee2b8dda53f518d94cea33fb0921f2c94153e533",
+          "proxy_tokens": 586,
+          "rows": 13,
+          "counts": [
+            3,
+            3,
+            7
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "1200": {
+          "hash": "4929cd2764a93b3099126549df0f018ba6e4db7870da447629dd4bdd2c805557",
+          "proxy_tokens": 1197,
+          "rows": 31,
+          "counts": [
+            7,
+            8,
+            16
+          ],
+          "protected_records": 0,
+          "required_records": 12,
+          "protected_revision_records": 0,
+          "nested_with_previous": true
+        },
+        "2400": {
+          "hash": "1257f2a96b482cffa290293795e95943f8ba73f364afa2fb1baef0e96d1828d3",
+          "proxy_tokens": 2400,
+          "rows": 69,
+          "counts": [
+            16,
+            16,
+            37
+          ],
+          "protected_records": 1,
+          "required_records": 12,
+          "protected_revision_records": 1,
+          "nested_with_previous": true
+        }
+      }
+    }
+  ]
+}

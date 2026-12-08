@@ -19,8 +19,10 @@ Sean Lahman and the Society for American Baseball Research compiled the baseball
 
 U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, SR Legacy, April 2018 release. Accessed December 4, 2026. CC0 1.0. This archive already contains the nutrient and category dimensions, so the 2019 supporting archive serves as a recorded download only. [Download listing](https://fdc.nal.usda.gov/download-datasets/) · [USDA attribution](https://fdc.nal.usda.gov/)
 
-The private research archive retains the raw files. This course repository distributes numerical results, benchmark identifiers and derived evidence counts. Synthetic revision overlays identify conflicts in the reconciliation tasks.
+The private research archive retains the raw files. This course repository also distributes task snapshots, summary text, response projections and derived evidence counts. The baseball snapshots select and reformat source rows and add clearly identified synthetic task revisions. The Lahman-derived snapshots and associated adaptations are distributed under CC BY-SA 3.0, with attribution to Sean Lahman and SABR. Synthetic revision overlays identify conflicts in the reconciliation tasks.
 
 The proxy tokenizer uses OpenAI Whisper’s GPT-2 token ranks. The original MIT copyright and permission notice accompanies the asset. [WHISPER_LICENSE.txt](src/data/WHISPER_LICENSE.txt)
 
 The paper source retains its IEEEtran class and bibliography style notices. Those files specify their own terms. No new license is assigned to the research code or the manuscript by this packaging step.
+
+The database copyright notice credits SABR and Sean Lahman. The R package software itself has separate terms and is not redistributed here. [Database release notice](https://github.com/myceliumdata/lahman-seed/blob/main/lahman_1871-2025_csv/readme2025.txt) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)

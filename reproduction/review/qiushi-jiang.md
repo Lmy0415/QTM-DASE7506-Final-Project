@@ -1,4 +1,4 @@
-# JIANG Qiushi — individual review
+# Qiushi Jiang — individual review
 
 This checklist covers a 25% share of the assigned workload. Review and approval are pending.
 

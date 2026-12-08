@@ -1,0 +1,60 @@
+{
+  "seed": 75062028,
+  "bootstrap_seed": 75062026,
+  "draws": 10000,
+  "flash": "deepseek-flash",
+  "temperature": 1,
+  "thinking": "disabled",
+  "max_tokens": 512,
+  "request_limit": 6,
+  "tool_round_limit": 5,
+  "call_limit": 10,
+  "per_round": 2,
+  "return_cap": 1000,
+  "permissions": {
+    "A0": [
+      "calculate"
+    ],
+    "A1": [
+      "calculate",
+      "describe_obs",
+      "read_page"
+    ],
+    "A2": [
+      "calculate",
+      "describe_obs",
+      "read_page",
+      "query_obs"
+    ],
+    "A3": [
+      "calculate",
+      "describe_obs",
+      "read_page",
+      "query_obs",
+      "aggregate_obs"
+    ]
+  },
+  "schema_proxy_tokens": {
+    "A0": 102,
+    "A1": 244,
+    "A2": 483,
+    "A3": 702
+  },
+  "incremental_cap_nusd": 5000000000,
+  "expected_nusd": 491106954,
+  "peak_all_miss_historical_lengths_nusd": 2603085600,
+  "planned": {
+    "A1": 120,
+    "B": 150,
+    "A2": 90
+  },
+  "caps": [
+    0,
+    300,
+    600,
+    1200,
+    2400
+  ],
+  "science_cutoff": "2026-12-09T18:00:00+08:00",
+  "official_deadline": "2026-12-10T23:59:00+08:00"
+}

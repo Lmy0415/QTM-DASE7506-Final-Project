@@ -6,11 +6,11 @@
 \usepackage{graphicx}
 \usepackage{url}
 \usepackage{amsmath,amssymb,booktabs}
-\newcommand{\AuthorOne}{WANG Ziqi}
-\newcommand{\AuthorTwo}{LI Maoyuan}
-\newcommand{\AuthorThree}{GUO Yang}
-\newcommand{\AuthorFour}{JIANG Qiushi}
-\newcommand{\AuthorAffiliation}{The University of Hong Kong}
+\newcommand{\AuthorOne}{Ziqi Wang}
+\newcommand{\AuthorTwo}{Maoyuan Li}
+\newcommand{\AuthorThree}{Yang Guo}
+\newcommand{\AuthorFour}{Qiushi Jiang}
+\newcommand{\AuthorAffiliation}{Department of Data and Systems Engineering, The University of Hong Kong}
 \title{Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?}
 \author{\IEEEauthorblockN{\AuthorOne, \AuthorTwo, \AuthorThree, and \AuthorFour}
 \IEEEauthorblockA{\AuthorAffiliation}}
@@ -183,11 +183,14 @@ One rollout per condition and two executor configurations limit inference. Pro r
 
 Provider tokens exclude local queries, snapshot creation, storage and feature extraction. Timing and prices depend on caches, scheduling, service conditions and tool rounds. Shared physical usage differs from charging each arm full preparation. Formal usage was valued at about USD 4.46. The wider ledger also records development and an unresolved upper bound for interrupted requests. One development calibration addressed summary format. The scoring amendment and Pro preview control preceded the formal freeze. Network recovery retained saved replies independently of accuracy.
 
+\subsection{Reproducibility}
+An offline replay scores the archived terminal responses and reconciles provider token counts. The full workflow restores all 180 snapshots, checks independent SQL and Python answers, refits the fixed policy models, reproduces the diagnostic analyses, and regenerates the tables and figures. A subsequent interface and preview-budget study passed offline feasibility checks on the 30 diagnostic families. Its network preflight exhausted the allowed retries before a new trajectory was recorded.
+
 \section{Conclusion}
 Bounded queries improved accuracy even when the initial context already held all records. This interface combined retrieval with filtering and computation. At the largest load the handle saved tokens over the queryable preview but failed the prespecified accuracy noninferiority criterion. A correct tool result could still precede a wrong final answer. For the exploratory selector, the strongest gain over load-only selection coincided with unstable training choices near a utility tie. Its comparison with the fixed preview at that penalty was inconclusive. These findings tie the observed trade-offs to the tested interfaces, workload and cost assigned to tokens.
 
 \section*{Author Contributions}
-Each author is responsible for 25\% of the work. WANG Ziqi is responsible for the literature and study-design review. LI Maoyuan covers the memory interface, experimental pipeline and cost-sensitive policy methods. GUO Yang covers statistical comparisons, ablations and policy evaluation. JIANG Qiushi covers evidence and failure-case audits, reproducibility checks and figures. All four share responsibility for interpreting the results and reviewing the full manuscript.
+The four authors contributed equally. Ziqi Wang was responsible for the literature and study design, Maoyuan Li for the agent implementation and cost-sensitive policy methods, Yang Guo for the statistical analysis and ablations, and Qiushi Jiang for the evidence audit, reproducibility checks and figures. All four shared responsibility for interpreting the results and reviewing the manuscript.
 
 \section*{AI Assistance Disclosure}
 Gemini and ChatGPT assisted with research planning and protocol review. ChatGPT and Claude contributed to diagnostic review and interpretation. Codex assisted with implementation, verification, analysis and manuscript preparation. The student authors are responsible for reviewing the evidence and the final submission.

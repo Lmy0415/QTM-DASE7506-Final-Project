@@ -1,14 +1,12 @@
-# Contributions and author review
+# Author contributions
 
-The frozen experiments, analyses and manuscript predate these assignments. The percentages below describe the review and collaboration workload allocated to each member. All four share responsibility for interpreting the results and reviewing the full manuscript. Each member will confirm their actual work and final share after review.
+Ziqi Wang, Maoyuan Li, Yang Guo and Qiushi Jiang contributed equally. All four share responsibility for interpreting the findings and reviewing the manuscript.
 
-| Member | Work share | Individual review responsibilities | Review record |
-| --- | ---: | --- | --- |
-| WANG Ziqi | 25% | Review the engineering and academic literature, problem formulation and experimental design. | [Individual checklist](reproduction/review/ziqi-wang.md) |
-| LI Maoyuan | 25% | Review the memory interface, experiment pipeline and cost-sensitive policy. | [Individual checklist](reproduction/review/maoyuan-li.md) |
-| GUO Yang | 25% | Review the statistical analysis, paired accuracy and cost comparisons, ablations, policy evaluation and failure diagnostics. | [Individual checklist](reproduction/review/yang-guo.md) |
-| JIANG Qiushi | 25% | Review evidence coverage and individual failure cases, repeat the offline verification and inspect the figures. | [Individual checklist](reproduction/review/qiushi-jiang.md) |
+| Author | Share | Responsibilities |
+| --- | ---: | --- |
+| Ziqi Wang | 25% | Literature, problem formulation and review of the study design |
+| Maoyuan Li | 25% | Queryable-memory methods, experimental pipeline and cost-sensitive observation policy |
+| Yang Guo | 25% | Statistical comparisons, ablations and policy evaluation |
+| Qiushi Jiang | 25% | Evidence coverage, failure diagnosis, reproducibility and visualization |
 
-## Member confirmation
-
-Each member should complete their own checklist, identify the version reviewed, and record what they personally did and any corrections. The group must agree on registered names, author order, final contributions and any percentage statement. Equal contribution should appear in the paper only if the four members confirm that it accurately reflects their actual work. Review records and final approval are pending for all four members. Student identifiers appear only in the locally held course manuscript and its source package.
+The study distinguishes the completed original experiments from the later interface and preview-budget feasibility work. The authors share responsibility for interpreting the limits of that extension. The repository's packaging commits record automated delivery work. The PI confirmed the authorship and equal division. Individual review checklists are worksheets and do not serve as signatures or historical activity logs.

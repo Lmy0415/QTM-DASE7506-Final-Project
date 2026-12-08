@@ -1,4 +1,4 @@
-# LI Maoyuan — individual review
+# Maoyuan Li — individual review
 
 This checklist covers a 25% share of the assigned workload. Review and approval are pending.
 

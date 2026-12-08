@@ -13,3 +13,7 @@ __pycache__/
 *.synctex.gz
 build/
 local-private/
+reproduced/
+fresh-run/
+sources-local/
+mock-run/

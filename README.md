@@ -1,6 +1,6 @@
 # Beyond Context Compression: When Does Queryable Tool Memory Help LLM Agents?
 
-Private course repository for DASE7506 Advanced Machine Learning Methods, The University of Hong Kong. Scientific source: tag `qtm-final-3.2`, commit `557538dd45c7f642252177e986e1e2463c793635`. This repository has its own Git history and contains the materials for group review.
+Course repository for DASE7506 Advanced Machine Learning Methods, The University of Hong Kong. Scientific source: tag `qtm-final-3.2`, commit `557538dd45c7f642252177e986e1e2463c793635`. This repository has its own Git history and contains the materials for group review.
 
 ## Motivation and questions
 
@@ -31,27 +31,32 @@ The cost-sensitive observation policy (CSOP) chooses among R0, H and T+ before i
 
 The post-hoc evidence audit found 41 large previews with no complete protected row. T+ solved all 41 and T0 solved one. Full-record coverage cannot establish answer sufficiency. In some traces a correct tool result preceded an incorrect submitted answer or invalid output format. These observations distinguish evidence exposure, later acquisition and terminal scoring.
 
-## Files and reproduction
+## Reproduce the paper
 
-| Location | Contents |
-| --- | --- |
-| `paper/` | Editable IEEE manuscript and figures for review, with a compiled review copy |
-| `src/`, `analysis/` | Deterministic code and frozen analysis inputs or summaries |
-| `results/` | Reviewed numerical evidence from the underlying formal runs |
-| `reproduction/` | Offline verification materials and member review checklists |
-| `DATA_LICENSES.md` | Source attribution and applicable data licenses |
-| `CONTRIBUTIONS.md`, `AI_DISCLOSURE.md` | Work distribution, approval status and AI assistance |
-
-From the repository root, use Python 3.12 with the NumPy version in `requirements.txt`. With that environment installed, the check runs entirely offline.
+Use CPython 3.11 on a 64-bit machine. Run these commands at the root of a fresh checkout. Installing the pinned packages takes network access once. Both replay modes then run offline and need no credentials, LaTeX or PDF converters.
 
 ```sh
-python -B reproduction/verify.py
+python3.11 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python reproduce.py quick --output reproduced/quick
+python reproduce.py full --output reproduced/full
 ```
 
-The verifier reads the graded outcomes, summary commitments and saved policy decisions. It recomputes the reported pairwise statistics. Full replay from raw responses requires the private research archive. The local full-replay results are documented in [FROZEN_VERIFICATION.md](reproduction/FROZEN_VERIFICATION.md).
+Quick re-renders the 270 cached summaries, scores the final answer strings in all 2,160 trajectories, reconciles standalone provider tokens across recorded turns, recomputes the paired comparisons and both manuscript tables. Full also restores all 180 snapshots, compares independent SQL and Python truth, refits the fixed logistic and ridge models in a separate temporary directory, compares 7,560 decisions with their frozen counterparts, recomputes the D1 analyses, regenerates four vector figures and runs tool and scorer tests. Each command returns exit code 0 on success and writes `receipt.json`. An exception or integrity mismatch returns a nonzero exit code. The output directory contains per-step diagnostics.
 
-## Limits and approval
+Expected results include 41,492,423 standalone tokens, 51 formal summary cells, 135 contrast rows, and 140 policy interval rows. At 36K the matched zero-complete-row subset yields T+ 41/41 and T0 1/41. The 30-family follow-up passed offline feasibility. Its connection preflight exhausted its retry allowance before any of the 360 scheduled trajectories. The paper reports the completed original study. [Extension disposition](reproduction/extension/README.md)
+
+The article and compiled vector graphics are in `paper/`. The frozen snapshot and response projections are in `evidence/`, graded data in `results/`, policy and diagnostic tables in `analysis/`, implementation in `src/`, and replay methods in `reproduction/`. The archive contains model final answers, per-turn token counts, bounded tool events and summary text. Replayed values reconcile with the original records. The original account journal and provider request identifiers stay private.
+
+**Data acquisition.** The default replay already includes the frozen snapshots from OurAirports, Lahman baseball and USDA FoodData Central. To fetch the pinned upstream source releases separately, run `python reproduction/fetch_sources.py --output sources-local` while online. The downloader checks their recorded digests. [Data sources, modifications and redistribution notices](DATA_LICENSES.md)
+
+**Fresh execution.** DeepSeek hosts the Flash and Pro models. There is no downloadable model checkpoint. To run the recorded queue against the current service on a POSIX host, set your own `DEEPSEEK_API_KEY` and run `python fresh.py --execute --budget-usd 2.00 --output fresh-run`. The amount is an example hard cap; a complete schedule can cost more. Repeating the command uses the same journal and does not regenerate saved jobs. Provider versions, sampling and prices can change. To test wiring without credentials or charges use `python fresh.py --dry-run --budget-usd 0.01 --max-jobs 182 --output mock-run`. Mock responses are for software testing only.
+
+**Optional typesetting.** Unzip `paper/overleaf_submission.zip` and run `tectonic main.tex`, or run pdfLaTeX, BibTeX and two more pdfLaTeX passes on `main`. The PDF is already included. Numerical reproduction uses Matplotlib’s non-interactive backend and bundled fonts.
+
+## Limitations and authorship
 
 The three fixed domains, recurring templates and semi-synthetic exceptions limit generalization. The query interface combines access with exact computation. Local query execution and feature extraction fall outside provider token counts. The policy analysis is exploratory, and its intervals condition on the saved rollouts and decisions. The paper discusses the remaining limitations.
 
-The manuscript lists WANG Ziqi, LI Maoyuan, GUO Yang and JIANG Qiushi in that order. Its Author Contributions section allocates a 25% share of the work to each member. The locally held course PDF and Overleaf package also include their student identifiers. Each member’s actual contributions and approval of the course submission are pending. See the [work allocation and individual checklists](CONTRIBUTIONS.md) and the [AI assistance disclosure](AI_DISCLOSURE.md).
+Ziqi Wang, Maoyuan Li, Yang Guo and Qiushi Jiang confirmed equal collaboration. Their responsibilities and the assistance of Gemini, ChatGPT, Claude and Codex are documented in the manuscript, [contribution statement](CONTRIBUTIONS.md) and [AI disclosure](AI_DISCLOSURE.md).

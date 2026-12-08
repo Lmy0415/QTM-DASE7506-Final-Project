@@ -1,0 +1,24 @@
+{
+  "stage": "HOLD",
+  "completed": {
+    "A1": 0,
+    "B": 0,
+    "A2": 0
+  },
+  "planned": {
+    "A1": 120,
+    "B": 150,
+    "A2": 90
+  },
+  "budget": {
+    "spent_nusd": 0,
+    "inflight_nusd": 0,
+    "unresolved_nusd": 1327200,
+    "cap_nusd": 5000000000
+  },
+  "failed_checks": [
+    "Paused: Infrastructure retry budget exhausted: e1/preflight"
+  ],
+  "next_action": "inspect HOLD",
+  "updated": "2026-12-08T15:30:39.838637+08:00"
+}
